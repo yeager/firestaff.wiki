@@ -1,0 +1,47 @@
+# Dungeon Master Nexus
+
+Dungeon Master Nexus is the Saturn version of Dungeon Master. It uses Saturn
+assets, DGN dungeon data, BPK/PRS-style graphics, scripts, audio, and a different
+startup path from the PC games.
+
+## How to Play
+
+Start Firestaff, choose **Dungeon Master Nexus**, then press **Start**. Use the
+title and champion/startup flow to reach the dungeon route supported by the
+current build.
+
+## Controls
+
+- Arrow keys: move and turn where keyboard movement is active.
+- `W`, `A`, `S`, `D`: movement layout controls.
+- `Q` / `E`: turn left/right.
+- Mouse: select menus, champion/start options, and supported runtime UI areas.
+- Controller/Steam Deck: map the D-pad or stick to movement, face buttons to
+  confirm/cancel, and shoulder buttons to turning.
+
+## Game Data
+
+Put your legally owned Nexus data under:
+
+```text
+~/.firestaff/data/nexus/
+```
+
+Keep the extracted Saturn files or disc image together. Firestaff scans by hash
+and can use supported containers, but a clean `nexus` folder makes it easier to
+verify missing files.
+
+Important data may include Saturn title/menu graphics, DMDF data, DGN levels,
+BPK/PRS graphics, scripts, and audio assets.
+
+## Saves
+
+Nexus save handling is built separately from the original media. Keep any
+original Saturn save exports backed up before testing import or conversion.
+
+## Notes
+
+Nexus support is active around champion startup, save paths, DGN mesh rendering,
+package/host-route consumption, and Saturn timing/capture. If startup shows
+garbage graphics, verify that the expected Saturn data is present and that the
+build is current.
