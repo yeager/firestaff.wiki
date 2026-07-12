@@ -46,3 +46,9 @@ save import/export, keep backups of the original save files.
 DM2 support is still being expanded around real GDAT rendering through HUD and
 dungeon views. If Firestaff shows a synthetic or incomplete menu, the build may
 not have consumed all required real data yet.
+
+## Technical Reference
+
+For skproject-aligned GDAT parsing, boot gates, runtime weather ownership, and
+focused verification commands, see the [DM2 Technical
+Reference](DM2-Technical-Reference).

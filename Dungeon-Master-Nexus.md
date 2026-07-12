@@ -45,3 +45,9 @@ Nexus support is active around champion startup, save paths, DGN mesh rendering,
 package/host-route consumption, and Saturn timing/capture. If startup shows
 garbage graphics, verify that the expected Saturn data is present and that the
 build is current.
+
+## Technical Reference
+
+For DGN/Structure ownership, MNS material gates, PRS3 boundaries, and focused
+verification commands, see the [Nexus Technical
+Reference](Nexus-Technical-Reference).

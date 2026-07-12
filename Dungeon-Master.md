@@ -56,3 +56,9 @@ DM1 support is active and strongest in Firestaff. If startup, champion mirrors,
 wall inscriptions, title timing, or dungeon rendering look wrong, keep the
 original data folder intact and report the exact build, platform, and data
 version used.
+
+## Technical Reference
+
+For the source-lock architecture, PC34 save transaction boundary, F0115 render
+ownership, and focused verification commands, see the [DM1 Technical
+Reference](DM1-Technical-Reference).

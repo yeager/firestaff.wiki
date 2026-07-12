@@ -47,3 +47,9 @@ CSB startup, title, PRESENTS, CHAOS/STRIKES, HUD, and door presentation are
 active areas. If a build shows a broken title sequence or missing entrance
 behavior, report the platform, data version, and whether the files were loose or
 inside an archive.
+
+## Technical Reference
+
+For ReDMCSB/CSBWin source-lock boundaries, DSA execution limits, save staging,
+and focused verification commands, see the [CSB Technical
+Reference](CSB-Technical-Reference).

@@ -45,3 +45,9 @@ Theron's Quest support is active around real Track 02 bitmap decoding, Soul Room
 startup, dungeon selection, object-table semantics, and level handoff. Missing or
 fallback graphics usually means the current build has not consumed enough real
 Track 02 data for that route.
+
+## Technical Reference
+
+For PC Engine CD record handoffs, strict CUE validation, transactional routes,
+and SRM boundaries, see the [Theron's Quest Technical
+Reference](Therons-Quest-Technical-Reference).
