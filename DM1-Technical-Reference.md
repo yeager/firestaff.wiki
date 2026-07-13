@@ -68,5 +68,6 @@ Firestaff requires independent PC34 evidence before claiming those surfaces:
 hash-identified original executable/data files, provenance-recorded save bytes,
 decoded asset and palette offsets, and original/package frame, audio, and input
 captures. The tracked audit boundaries are `REDMCSB-DM1-GAP-001` through
-`REDMCSB-DM1-GAP-012` in the repository `TODO.md`. They describe reference
-limits, not defects attributed to ReDMCSB.
+`REDMCSB-DM1-GAP-014` in the repository `TODO.md`. They describe reference
+limits, not defects attributed to ReDMCSB. See the full
+[ReDMCSB Reference Limits](ReDMCSB-Reference-Limits) audit.

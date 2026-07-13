@@ -65,7 +65,8 @@ For a CSBWin DSA/save claim, preserve this additional tuple:
 
 Absent those tuples Firestaff fails closed or labels the route unverified. The
 detailed audit is tracked as `REDMCSB-CSB-GAP-001` through
-`REDMCSB-CSB-GAP-010` in the repository `TODO.md`.
+`REDMCSB-CSB-GAP-013` in the repository `TODO.md`. See the full
+[ReDMCSB Reference Limits](ReDMCSB-Reference-Limits) audit.
 
 ## Save and HUD Ownership
 
