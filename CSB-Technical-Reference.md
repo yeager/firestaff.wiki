@@ -29,6 +29,44 @@ world-mutating opcodes reject before state publication. This is deliberately
 not a claim that every CSBWin opcode, ProcessDSAFilter path, or EXPOOL class is
 implemented.
 
+## Reference Limits
+
+ReDMCSB and CSBWin answer different questions. ReDMCSB is the primary source
+for original CSB engine behavior, EVENT/timeline structure, media branches, and
+original save-header contracts. It is not evidence for CSBWin extensions.
+
+| Area | Primary evidence | What ReDMCSB cannot prove |
+| --- | --- | --- |
+| Original timers and dungeon mutation | ReDMCSB `TIMELINE.C`, `DUNGEON.C`, `GROUP.C` | CSBWin TIMER queue ownership and `timerObj6/8` semantics |
+| CSBWin DSA/custom dungeons | CSBWin `DSA.cpp`, `data.cpp`, `SaveGame.cpp` | EXPOOL, type-47 selector tables, opcode behavior, or DSA state |
+| Save interoperability | ReDMCSB `DEFS.H`, `LOADSAVE.C` plus per-media corpus | GAMEBLOCK2, ITEM16, extended tails, EXPOOL, and CSBWin continuation bytes |
+| Mouse, audio, interrupt timing | Target-media capture; CSBWin host sources for CSBWin paths | Vector-dispatched `USIOSTUB.C`, `MUSCSTUB.C`, and interrupt timing as portable behavior |
+| Title/entrance/HUD pixels | Hash-identified original assets and capture | A universal palette, cadence, or renderer across `MEDIA*` branches |
+
+The source archive contains platform dispatch and assembly segments rather than
+a universal host specification. `USIOSTUB.C` forwards mouse and queued-input
+calls through library vectors, `MUSCSTUB.C` forwards music calls, `VBLANK.C`
+installs interrupt handlers, and `GRAPH21.C` carries media-specific CPSE/fuzzy
+sector logic. These establish that a path exists; they do not establish SDL
+ordering, sampled input, audio mixing, or copy-protection results.
+
+For an original save-format claim, preserve this evidence tuple:
+
+```text
+(media/version hash, original save bytes, parser receipt, runtime capture)
+```
+
+For a CSBWin DSA/save claim, preserve this additional tuple:
+
+```text
+(CSBWin save hash, timer queue slot, source timer index,
+ DSA/EXPOOL record identity, selected source action)
+```
+
+Absent those tuples Firestaff fails closed or labels the route unverified. The
+detailed audit is tracked as `REDMCSB-CSB-GAP-001` through
+`REDMCSB-CSB-GAP-010` in the repository `TODO.md`.
+
 ## Save and HUD Ownership
 
 Save imports stage GAMEBLOCK, champions, items, timers, extensions, and trace
