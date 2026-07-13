@@ -49,5 +49,6 @@ Track 02 data for that route.
 ## Technical Reference
 
 For PC Engine CD record handoffs, strict CUE validation, transactional routes,
-and SRM boundaries, see the [Theron's Quest Technical
-Reference](Therons-Quest-Technical-Reference).
+SRM boundaries, raw sector geometry, and current live loader findings, see the
+[Theron's Quest Technical Reference](Therons-Quest-Technical-Reference) and
+[Track 02 Internals](Therons-Quest-Track02-Internals).

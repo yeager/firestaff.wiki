@@ -28,6 +28,70 @@ manifest receipt, then rejects a mismatched or mutated record before startup
 state can advance. This is intentionally transport evidence only. It does not
 name a manifest entry as a level, object, bitmap, palette, sound, or script.
 
+## Raw Sector Geometry
+
+The accepted BIN route is `MODE1/2352`, not a mounted file system. A physical
+sector is 2352 bytes; Firestaff records both the physical byte position and the
+MODE1 user-data span for every accepted loader transfer. An offset into the BIN
+is therefore not automatically an offset into the 2048-byte user-data payload.
+
+Each accepted transfer carries Track identity, record number, raw span,
+user-data span, local-RAM destination, and an exact payload hash. The IPL and
+stage-two path currently proves record `0x0003e7` and the one-sector read at JP
+`0x04df` or US `0x04e0`. The 218-entry envelope remains structural provenance:
+its entries are not files, sprites, levels, palettes, or object records.
+
+## Authentic System Card Trace
+
+Firestaff has an opt-in Mednafen capture route using an explicit hash-verified
+CUE/BIN pair and System Card ROM. It is a loader-observation tool, not an
+emulator replacement or a source of generated game data.
+
+The latest bounded authentic capture proves this post-latch state:
+
+| Observation | Meaning | Status |
+| --- | --- | --- |
+| Program counter `$c8cd` | CD-controller polling window entered. | Observed. |
+| `BNE $c897` | Retry returns to the controller polling loop. | Observed. |
+| `$1800..$1804` | PCECD controller baseline captured. | Observed. |
+| `$1802`, `$1804`, mirrored `$18c0` writes | Loader programs the PCECD interface. | Observed. |
+| `$2241 = $24` | System Card controller state at retry boundary. | Observed. |
+| `ReadRawSector` and dynamic record | A later physical Track 02 read. | Not yet observed. |
+| HuC6270 palette write | Loader-to-palette binding. | Not yet observed. |
+
+The captured state takes `C8CD -> C897` while response registers remain at the
+baseline. It is represented as a **blocked pre-read controller state**. It
+must not imply a record number, title bitmap, palette, level, object table, or
+audio stream.
+
+Promotion requires all of the following: authenticated media identity; a live
+controller transaction with concrete record and destination; raw-sector/MODE1
+correspondence; loader ownership of the consumed payload; and a separately
+justified semantic binding. Until then M11 keeps the no-fallback gate closed.
+
+### Reproducing a Bounded Capture
+
+```bash
+MEDNAFEN=/path/to/mednafen \
+THERON_CUE=/path/to/Therons-Quest.cue \
+THERON_TRACK02=/path/to/Therons-Quest-track02.bin \
+THERON_SYSTEM_CARD=/path/to/syscard3.pce \
+THERON_TRACE_OUT=/path/to/theron-live.trace \
+  bash scripts/capture_theron_mednafen_live_trace.sh
+```
+
+Patch checks establish that instrumentation applies cleanly; they do not claim
+that a dynamic CD read occurred:
+
+```bash
+MEDNAFEN_SOURCE=/path/to/mednafen-source \
+  bash tests/test_theron_v1_mednafen_controller_wait_trace_patch.sh
+bash tests/test_theron_v1_mednafen_live_capture_script.sh
+```
+
+Keep traces outside the repository: they can include local media paths and are
+evidence artifacts, not distributable game assets.
+
 ## Startup and Route Transactions
 
 M12 carries strict CUE/Track02 provenance into M11. Startup title, stage,

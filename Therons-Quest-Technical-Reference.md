@@ -13,6 +13,18 @@ compile record constants into the executable, so the final disc has no runtime
 file directory to enumerate. Firestaff follows observed loader record handoffs
 rather than filename scans.
 
+### Disc and CUE Contract
+
+The raw-media route accepts one declared `TRACK 02 MODE1/2352` backed by its
+adjacent `FILE ... BINARY` declaration. It rejects ambiguous Track 02
+declarations, audio tracks as program data, MODE1/2048 in this route, duplicate
+candidates, and filename-only matching. The payload must then match a supported
+Track 02 content identity.
+
+This is stricter than mounting an ISO image. A PC Engine CD loader can address
+records directly through the System Card, so an ISO-9660 directory is neither
+required nor evidence that a record has a particular game role.
+
 The verified JP/US Track 02 chain is:
 
 * `CD_EXEC` record `0x0003e7` into local RAM at `$4000`;
@@ -23,6 +35,29 @@ The verified JP/US Track 02 chain is:
 The resulting 218-entry manifest is structural provenance only. It has no
 object, level, palette, bitmap, or text meaning until loader control flow
 proves that meaning.
+
+## Loader Findings and Evidence States
+
+The developer route combines static receipt validation with a bounded authentic
+Mednafen trace. The trace has observed PCECD programming at `$1802`, `$1804`,
+and mirrored `$18c0`, followed by a polling window at `$c8cd` that retries via
+`BNE $c897`. The captured controller state at this boundary is `$2241 = $24`;
+the `$1800..$1804` baseline has not advanced to a dynamic Track 02 transfer.
+
+This is concrete **pre-read** proof, not a claim that an object table, bitmap,
+palette, or later level is decoded.
+
+| Receipt state | May do | Must not do |
+| --- | --- | --- |
+| Known media | Preserve CUE/BIN identity and raw/user-data spans. | Guess roles. |
+| IPL/stage two | Admit exact known record, destination, and payload evidence. | Treat manifest entries as assets. |
+| Pre-read wait | Report register/branch state and block progression. | Invent a dynamic record or generated UI. |
+| Dynamic read | Preserve record, destination, and physical/user-data mapping. | Assign semantics without loader ownership. |
+| Semantic binding | Promote only the exact proven consumer route. | Generalize to adjacent records or variants. |
+
+The missing high-value observation is the first dynamic controller transaction
+after the `$c8cd -> $c897` wait loop. It must be correlated with the exact raw
+sector, destination, and loader dispatch before any decoder widens.
 
 ## Startup, Levels, and Saves
 
