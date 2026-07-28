@@ -16,10 +16,12 @@ keyboard for inventory, spells, attacks, and doors.
 
 ## Controls
 
-- Arrow keys: move forward/back and turn.
-- `W`, `A`, `S`, `D`: move with keyboard layout controls.
-- `Q` / `E`: turn left/right.
-- `Home` / `End`: turn left/right.
+- `1` to `4`: open champion inventories, as in the PC 3.4 command table.
+- `Ctrl+S`: open the original save-game route. `Escape` freezes/unfreezes.
+- `Up` / `Down`: move forward/back. `Left` / `Right`: strafe.
+- `W`, `A`, `S`, `D`: same movement as the arrow keys.
+- `Q` / `E` or `Home` / `End`: turn left/right.
+- `Shift+1` to `Shift+6`: spell runes. `F10` changes the live graphics scale.
 - Mouse: interact with champion portraits, hands, inventory, doors, wall items,
   runes, and action buttons.
 - Escape or menu buttons: return to Firestaff menus where supported.
@@ -49,6 +51,11 @@ available.
 Firestaff stores saves in the user Firestaff directory, separate from the
 original game files. Keep your original data read-only if you want to avoid
 accidental changes.
+
+For original PC 3.4 saves, Firestaff treats the data as little-endian and keeps
+the documented encrypted Block 2 key at offset 20 as a source-owned format
+detail. See [Savegames](Savegames) before moving an original save between
+versions.
 
 ## Notes
 

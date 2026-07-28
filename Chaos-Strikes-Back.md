@@ -13,10 +13,13 @@ maze-like progression.
 
 ## Controls
 
-- Arrow keys: move forward/back and turn.
-- `W`, `A`, `S`, `D`: move with keyboard layout controls.
-- `Q` / `E`: turn left/right.
-- `Home` / `End`: turn left/right.
+- `F1` to `F4`: open champion inventories.
+- `Ctrl+S`: open the CSB disk/save menu. `Escape` freezes/unfreezes.
+- `Return`: accept or wake the party while resting.
+- `Up` / `Down`: move forward/back. `Left` / `Right`: strafe.
+- `Insert` / `Home`, `Q` / `E`, or `Home` / `End`: turn left/right.
+- `W`, `A`, `S`, `D`: Firestaff movement aliases.
+- `F10`: live graphics scale control.
 - Mouse: interact with inventory, doors, wall objects, spell runes, champion
   areas, and action buttons.
 - Controller/Steam Deck: map movement to arrows and shoulder buttons to `Q` and

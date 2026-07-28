@@ -1,13 +1,40 @@
 # Controls
 
-## Keyboard
+## Dungeon Master (PC 3.4-compatible)
 
-Default movement:
+Original interface keys:
 
-- Arrow keys: move and turn
-- `Home` / `End`: turn left/right
-- `WASD`: move
-- `Q` / `E`: turn left/right
+- `1` to `4`: open the corresponding champion inventory.
+- `Ctrl+S`: open the original save-game route.
+- `Escape`: freeze or unfreeze the game.
+
+Movement:
+
+- `Up` / `Down`: forward / backward.
+- `Left` / `Right`: strafe left / right.
+- `Home` / `End`, `Q` / `E`, or keypad `4` / `6`: turn left / right.
+- Keypad `5`, `2`, `1`, `3`: forward, backward, strafe left, strafe right.
+- `WASD`: the same movement as the arrow keys.
+
+Firestaff additions:
+
+- `Shift+1` to `Shift+6`: spell runes. This avoids conflicting with the
+  original `1` to `4` champion controls.
+- `F5` / `F9`: quick save / quick load.
+- `F10`: live graphics scale control. It intentionally remains assigned to
+  graphics rather than an original game command.
+- `F11`: toggle fullscreen. `F12`: screenshot.
+
+## Chaos Strikes Back (PC-compatible)
+
+- `F1` to `F4`: open the corresponding champion inventory.
+- `Ctrl+S`: open the CSB disk/save menu.
+- `Escape`: freeze or unfreeze the game.
+- `Return`: accept or wake the party while resting.
+- `Insert` / `Home`: turn left / right.
+- `Up` / `Down`: forward / backward.
+- `Left` / `Right`: strafe left / right.
+- `WASD`, `Q` / `E`, and `Home` / `End` are Firestaff movement aliases.
 
 Game menus and startup screens can also use keyboard selection where supported.
 
