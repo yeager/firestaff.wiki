@@ -39,6 +39,12 @@ DM1 is the strongest playable target. CSB, DM2, Nexus, and Theron's Quest have
 active boot, startup, menu, data-scan, and runtime work. Some presentation and
 gameplay details are still being hardened.
 
+## Preservation References
+
+- [ReDMCSB Preservation Worklist](ReDMCSB-Preservation-Worklist)
+- [CSBWin Preservation Worklist](CSBWin-Preservation-Worklist)
+- [skproject Preservation Worklist](skproject-Preservation-Worklist)
+
 ## Legal Note
 
 Firestaff does not include original Dungeon Master game data. You must provide
