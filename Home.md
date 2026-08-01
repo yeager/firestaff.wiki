@@ -1,8 +1,16 @@
 # Firestaff User Guide
 
-Firestaff is a source-faithful Dungeon Master engine for modern hardware.
-It is being built for DM1, Chaos Strikes Back, DM2: Skullkeep, DM Nexus, and
-Theron's Quest.
+**Firestaff 3.0.214** -- a source-faithful Dungeon Master engine for modern
+hardware. 1,190,000+ lines of C reimplementing five classic game engines
+across macOS, Windows, Linux, and Steam Deck.
+
+| Game | Status |
+|------|--------|
+| Dungeon Master (PC 3.4) | Playable, source-locked |
+| Chaos Strikes Back (PC 3.4) | Engine complete, playable |
+| DM2: Skullkeep (PC) | Engine complete, playable |
+| Dungeon Master Nexus (Saturn) | Parsing/runtime proven |
+| Theron's Quest (PC Engine) | Parsing/runtime proven |
 
 ## Quick Start
 
@@ -12,18 +20,21 @@ Theron's Quest.
 4. Open **Original Data** in the start menu if you need to change the data folder.
 5. Select a game and press **Start**.
 
-Firestaff scans game data by file hash. File names and folder names do not need
-to be exact if the file contents match a supported original version.
+Firestaff scans game data by file hash (165+ verified hashes). File names and
+folder names do not need to be exact if the file contents match a supported
+original version.
 
 ## User Pages
 
-- [Install Firestaff](Install-Firestaff)
-- [Game Data](Game-Data)
-- [Controls](Controls)
-- [Savegames](Savegames)
-- [Steam Deck](Steam-Deck)
-- [Game Status](Game-Status)
-- [Troubleshooting](Troubleshooting)
+- [Install Firestaff](Install-Firestaff) -- build from source or download
+- [Game Data](Game-Data) -- where to put game files
+- [Controls](Controls) -- keyboard, mouse, touch, controller
+- [Savegames](Savegames) -- save formats for all five games
+- [Steam Deck](Steam-Deck) -- Steam Deck setup
+- [Game Status](Game-Status) -- current status of each game engine
+- [FAQ](FAQ) -- common questions
+- [Known Issues](Known-Issues) -- current limitations
+- [Troubleshooting](Troubleshooting) -- solving problems
 
 ## Game Guides
 
@@ -33,17 +44,32 @@ to be exact if the file contents match a supported original version.
 - [Dungeon Master Nexus](Dungeon-Master-Nexus)
 - [Dungeon Master: Theron's Quest](Dungeon-Master-Therons-Quest)
 
-## Current Scope
+## Developer
 
-DM1 is the strongest playable target. CSB, DM2, Nexus, and Theron's Quest have
-active boot, startup, menu, data-scan, and runtime work. Some presentation and
-gameplay details are still being hardened.
+- [Architecture](Architecture) -- M10/M11/M12 layers, source map, build system, parity-evidence
+
+## Reference
+
+- [Audio](Audio) -- music and sound across all five engines
+- [Glossary](Glossary) -- key terms and abbreviations
 
 ## Preservation References
 
 - [ReDMCSB Preservation Worklist](ReDMCSB-Preservation-Worklist)
 - [CSBWin Preservation Worklist](CSBWin-Preservation-Worklist)
 - [skproject Preservation Worklist](skproject-Preservation-Worklist)
+
+## Codebase
+
+| Metric | Value |
+|--------|-------|
+| Lines of C | 1,190,000+ |
+| Source / header / test files | 2,425 / 2,379 / 2,919 |
+| Tests | 3,673 |
+| Parity-evidence documents | 960+ |
+| Verified file hashes | 165+ |
+| Localization languages | 19 |
+| Build | Pure C, SDL3, CMake, Ninja |
 
 ## Legal Note
 

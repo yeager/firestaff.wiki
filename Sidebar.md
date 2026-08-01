@@ -7,6 +7,8 @@
 - [Savegames](Savegames)
 - [Steam Deck](Steam-Deck)
 - [Game Status](Game-Status)
+- [FAQ](FAQ)
+- [Known Issues](Known-Issues)
 - [Troubleshooting](Troubleshooting)
 
 ### Game Guides
@@ -16,6 +18,15 @@
 - [Dungeon Master II: Skullkeep](Dungeon-Master-II-Skullkeep)
 - [Dungeon Master Nexus](Dungeon-Master-Nexus)
 - [Theron's Quest](Dungeon-Master-Therons-Quest)
+
+### Developer
+
+- [Architecture](Architecture)
+
+### Reference
+
+- [Audio](Audio)
+- [Glossary](Glossary)
 
 ### Technical References
 
@@ -43,4 +54,5 @@
 - [CSB DSA and Save Internals](CSB-DSA-and-Save-Internals)
 - [DM2 GDAT Internals](DM2-GDAT-Internals)
 - [Nexus DGN and PRS3 Internals](Nexus-DGN-and-PRS3-Internals)
+- [Nexus Saturn Hardware](Nexus-Saturn-Hardware)
 - [Theron's Quest Track 02 Internals](Therons-Quest-Track02-Internals)
