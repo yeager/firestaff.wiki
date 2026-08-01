@@ -29,6 +29,14 @@
 - [CSBWin Preservation Worklist](CSBWin-Preservation-Worklist)
 - [skproject Preservation Worklist](skproject-Preservation-Worklist)
 
+### File Formats
+
+- [DM1 File Formats](DM1-File-Formats)
+- [CSB File Formats](CSB-File-Formats)
+- [DM2 File Formats](DM2-File-Formats)
+- [Nexus File Formats](Nexus-File-Formats)
+- [Theron's Quest File Formats](Therons-Quest-File-Formats)
+
 ### Deep Internals
 
 - [DM1 PC34 Internals](DM1-PC34-Internals)
