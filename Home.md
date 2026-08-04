@@ -1,77 +1,27 @@
-# Firestaff User Guide
+# Firestaff Wiki
 
-**Firestaff 3.0.214** -- a source-faithful Dungeon Master engine for modern
-hardware. 1,190,000+ lines of C reimplementing five classic game engines
-across macOS, Windows, Linux, and Steam Deck.
+Firestaff reimplements five classic Dungeon Master game engines with source-level parity to the originals. It is a pure C application targeting macOS, Linux, Windows, iOS (AltStore Classic sideload), and Android, rendering via SDL3.
 
-| Game | Status |
-|------|--------|
-| Dungeon Master (PC 3.4) | Playable, source-locked |
-| Chaos Strikes Back (PC 3.4) | Engine complete, playable |
-| DM2: Skullkeep (PC) | Engine complete, playable |
-| Dungeon Master Nexus (Saturn) | Parsing/runtime proven |
-| Theron's Quest (PC Engine) | Parsing/runtime proven |
+## Supported Games
 
-## Quick Start
+| Game | Platform | Reference Source | Wiki Pages |
+|------|----------|-----------------|------------|
+| [Dungeon Master (DM1)](DM1-Technical-Reference) | DOS PC 3.4 | ReDMCSB | [Technical Reference](DM1-Technical-Reference), [PC34 Internals](DM1-PC34-Internals) |
+| [Chaos Strikes Back (CSB)](CSB-Technical-Reference) | DOS PC 3.4 | ReDMCSB | [Technical Reference](CSB-Technical-Reference), [DSA and Save Internals](CSB-DSA-and-Save-Internals) |
+| [Dungeon Master II (DM2)](DM2-Technical-Reference) | DOS | skproject | [Technical Reference](DM2-Technical-Reference), [GDAT Internals](DM2-GDAT-Internals) |
+| [Theron's Quest](Therons-Quest-Technical-Reference) | PC Engine | None | [Technical Reference](Therons-Quest-Technical-Reference), [Track 02 Internals](Therons-Quest-Track02-Internals) |
+| [DM Nexus](Nexus-Technical-Reference) | Sega Saturn | None | [Technical Reference](Nexus-Technical-Reference), [DGN/PRS3 Internals](Nexus-DGN-and-PRS3-Internals), [SAL/MAP Internals](Nexus-SAL-MAP-Internals) |
 
-1. Download the latest Firestaff build from the GitHub releases page.
-2. Put your original game files under `~/.firestaff/data/`.
-3. Start Firestaff.
-4. Open **Original Data** in the start menu if you need to change the data folder.
-5. Select a game and press **Start**.
+## Project Pages
 
-Firestaff scans game data by file hash (165+ verified hashes). File names and
-folder names do not need to be exact if the file contents match a supported
-original version.
+- [Building and Installing](Building-and-Installing) — build from source, install release packages, sideload on iOS/Android
+- [Architecture Overview](Architecture-Overview) — layer model, module layout, data ownership
+- [Release Process](Release-Process) — versioning, CI/CD, release artifacts
+- [Parity Evidence](Parity-Evidence) — how source-lock documents work
+- [Game Data](Game-Data) — what original data files are needed and where to place them
 
-## User Pages
+## Quick Links
 
-- [Install Firestaff](Install-Firestaff) -- build from source or download
-- [Game Data](Game-Data) -- where to put game files
-- [Controls](Controls) -- keyboard, mouse, touch, controller
-- [Savegames](Savegames) -- save formats for all five games
-- [Steam Deck](Steam-Deck) -- Steam Deck setup
-- [Game Status](Game-Status) -- current status of each game engine
-- [FAQ](FAQ) -- common questions
-- [Known Issues](Known-Issues) -- current limitations
-- [Troubleshooting](Troubleshooting) -- solving problems
-
-## Game Guides
-
-- [Dungeon Master](Dungeon-Master)
-- [Chaos Strikes Back](Chaos-Strikes-Back)
-- [Dungeon Master II: Skullkeep](Dungeon-Master-II-Skullkeep)
-- [Dungeon Master Nexus](Dungeon-Master-Nexus)
-- [Dungeon Master: Theron's Quest](Dungeon-Master-Therons-Quest)
-
-## Developer
-
-- [Architecture](Architecture) -- M10/M11/M12 layers, source map, build system, parity-evidence
-
-## Reference
-
-- [Audio](Audio) -- music and sound across all five engines
-- [Glossary](Glossary) -- key terms and abbreviations
-
-## Preservation References
-
-- [ReDMCSB Preservation Worklist](ReDMCSB-Preservation-Worklist)
-- [CSBWin Preservation Worklist](CSBWin-Preservation-Worklist)
-- [skproject Preservation Worklist](skproject-Preservation-Worklist)
-
-## Codebase
-
-| Metric | Value |
-|--------|-------|
-| Lines of C | 1,190,000+ |
-| Source / header / test files | 2,425 / 2,379 / 2,919 |
-| Tests | 3,673 |
-| Parity-evidence documents | 960+ |
-| Verified file hashes | 165+ |
-| Localization languages | 19 |
-| Build | Pure C, SDL3, CMake, Ninja |
-
-## Legal Note
-
-Firestaff does not include original Dungeon Master game data. You must provide
-your own legally obtained game files.
+- [GitHub Repository](https://github.com/yeager/firestaff)
+- [Releases](https://github.com/yeager/firestaff/releases)
+- [Issue Tracker](https://github.com/yeager/firestaff/issues)

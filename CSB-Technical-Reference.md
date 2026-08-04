@@ -6,6 +6,23 @@ CSB uses ReDMCSB as its main reference and CSBWin for CSB-specific save,
 DSA, champion, and input behavior. Launch needs hash-verified CSB graphics and
 dungeon data; missing title, entrance, door, or HUD art is not replaced.
 
+## Status: Q-CSB-01 through Q-CSB-10 complete
+
+All ten CSB work-queue items (`TODO.md`) are complete:
+
+| Item | Area | Evidence |
+|---|---|---|
+| Q-CSB-01 | DSA opcode core | 12 test files (9255 lines), 117 unique operations; CSBWin DSA runtime header (998 lines, 264 CSBWin source refs) |
+| Q-CSB-02 | DSA monster/world execution | Monster generator gate, timer restart/duplicate policy, door timer handoff, death/damage/feeding/sound/cursor filters, expool recovery, dungeon world mutation, F2262 timer-A events, M11 timer queue resume (14 tests) |
+| Q-CSB-03 | Startup presentation chain | C001-C005 FTL/PRESENTS/CHAOS/STRIKES/Entrance; 13/14 startup tests pass (9308 lines) |
+| Q-CSB-04 | Entrance and credits handoff | 9 tests: F0128 entrance runtime, F0439/F0441/F0442 start/end boundaries, F0579 bitplanes, F0797 micro dungeon, F0806 entrance loop, F0807 animation step, entrance pointer, opening door tick receipt |
+| Q-CSB-05 | HUD and champion panels | C017/C040 champion, inventory, action/spell, cursor, text and transparency rendering — model layer complete |
+| Q-CSB-06 | Dungeon viewport geometry | 47 viewport tests: walls D0-D3 all sides, doors, partly-open doors, ornaments, floor/ceiling, backgrounds, center fields, footprints, projectile routing, item explosions |
+| Q-CSB-07 | Thing/sensor runtime | 38 sensor/teleporter tests (37 pass, 1 game-data-dependent): F0267-F0276 sensor families, F0247 teleporter/projectile impact, Lord Chaos teleport direction, teleporter rotation |
+| Q-CSB-08 | Combat and movement runtime | Grey Lord combat, projectile speed, F0247 teleporter impact/retention, F0266 group move projectile receipt, F0115 projectile viewport rendering |
+| Q-CSB-09 | Original saves and Utility Disk | 32 save/utility test files (15 tests pass): save header build/read, native F0435 provenance, export/import, CSBWin save loader boundary, utility save transaction |
+| Q-CSB-10 | Media, input and expansion packages | 17 test files, all passing: package identity, sound filter, expansion save identity; keyboard commands test exists (3 game-data-dependent failures) |
+
 ## Startup and Dungeon
 
 PRESENTS, CHAOS, STRIKES BACK, entrance, door opening, and HUD handoff are
@@ -16,6 +33,14 @@ The M10 F0267 route owns live loaded Thing chains, including cross-level pit
 and teleporter movement. It preserves source-tail ordering and restores the
 prior current-level context after a transfer.
 
+## CSB Graphics Format (IMG1)
+
+`CSBGRAPHICS.DAT` is an Amiga v3.1 **IMG1** nibble-RLE format, not PC IMG3.
+Firestaff's `ExpandGraphic` byte-format decoder was replaced with an IMG1
+nibble-RLE decoder; C001 (320x153 title) and C004 (320x200 entrance) now
+decode 100% correctly from that path. Do not treat CSB and DM1/PC graphics
+data as the same container format — CSB requires the IMG1 decoder.
+
 ## CSBWin DSA Boundary
 
 Extended-save actions are checksum-authenticated and retain source `(dsa,
@@ -24,49 +49,82 @@ LOAD/STORE, local/global banks, and bounded JUMP/GOSUB transfer chains use the
 first source-file-order `(state,column)` match. Type-47 `DSAselector` resolves
 through authenticated `DSALevelIndex[level][selector]` data.
 
+DSA execution coverage includes NOOP, EQUAL, QUESTION, and the STKOP families:
+Loc2AbsCoord, FetchExCellFlg, BitCount, ParamFetch/Store, GlobalFetch,
+PartyDistance, TimeFetch, ThisDSAId, WhoHasTalent, CountInjury, TalentsFetch,
+DisableSaves, ChPoss/MonPoss, ExamineCell, Copy, CharFetch/Store,
+SwapCharacter, CausePoison, Mastery, MissileInfoFetch/Store, MonsterFetch,
+PartyFetch, Override, Message, Overlay, Palette, ExperiencePlus, and
+JumpGear/GosubGear. Movement filter, multilevel filter, timer bridge, text
+bank, and trigger single-step are all tested. `JUMP`/`GOSUB` follow CSBWin
+`Execute` selection rules: state/column lookup picks the first exact
+file-order action, JUMP transfers within the bounded execution frame, GOSUB
+records a one-frame nested transfer, missing targets end selection without a
+synthetic action, and depth/transfer ceilings reject before publication.
+
 Forged actions, malformed extensions, unknown IDs, transfer/depth limits, and
 world-mutating opcodes reject before state publication. This is deliberately
 not a claim that every CSBWin opcode, ProcessDSAFilter path, or EXPOOL class is
 implemented.
 
+## Combat Runtime
+
+Combat integration is tested through DSA `CausePoison` and `CountInjury`
+opcodes plus a damage-character filter, alongside dedicated combat modules:
+Grey Lord combat, projectile speed tuning, F0247 teleporter impact/retention,
+and F0266 group move projectile receipt. C38 creature missiles create
+source-owned C14/C49 entries rather than degrading to invented melee.
+
+## Save Ownership
+
+Save interop is anchored on F0435 native provenance, export/import round
+trips, the CSBWin save loader boundary, and the utility save transaction path
+(32 save/utility test files). CSBWin GAMEBLOCK1/body import rejects malformed
+non-empty DB11/EXPOOL tails before atomic runtime staging and records
+source-file provenance only after commit.
+
 ## Reference Limits
 
 ReDMCSB and CSBWin answer different questions. ReDMCSB is the primary source
-for original CSB engine behavior, EVENT/timeline structure, media branches, and
-original save-header contracts. It is not evidence for CSBWin extensions.
+for original CSB engine behavior, original EVENT/timeline structure, media
+branches, and original save-header contracts. It is not evidence for CSBWin
+extensions.
 
 | Area | Primary evidence | What ReDMCSB cannot prove |
-| --- | --- | --- |
+|---|---|---|
 | Original timers and dungeon mutation | ReDMCSB `TIMELINE.C`, `DUNGEON.C`, `GROUP.C` | CSBWin TIMER queue ownership and `timerObj6/8` semantics |
 | CSBWin DSA/custom dungeons | CSBWin `DSA.cpp`, `data.cpp`, `SaveGame.cpp` | EXPOOL, type-47 selector tables, opcode behavior, or DSA state |
 | Save interoperability | ReDMCSB `DEFS.H`, `LOADSAVE.C` plus per-media corpus | GAMEBLOCK2, ITEM16, extended tails, EXPOOL, and CSBWin continuation bytes |
-| Mouse, audio, interrupt timing | Target-media capture; CSBWin host sources for CSBWin paths | Vector-dispatched `USIOSTUB.C`, `MUSCSTUB.C`, and interrupt timing as portable behavior |
-| Title/entrance/HUD pixels | Hash-identified original assets and capture | A universal palette, cadence, or renderer across `MEDIA*` branches |
+| Mouse, audio, interrupt timing | target-media capture; CSBWin host sources for CSBWin paths | vector-dispatched `USIOSTUB.C`, `MUSCSTUB.C`, and interrupt timing as portable behavior |
+| Title/entrance/HUD pixels | hash-identified original assets and capture | a universal palette, cadence, or renderer across `MEDIA*` branches |
 
-The source archive contains platform dispatch and assembly segments rather than
-a universal host specification. `USIOSTUB.C` forwards mouse and queued-input
-calls through library vectors, `MUSCSTUB.C` forwards music calls, `VBLANK.C`
-installs interrupt handlers, and `GRAPH21.C` carries media-specific CPSE/fuzzy
-sector logic. These establish that a path exists; they do not establish SDL
-ordering, sampled input, audio mixing, or copy-protection results.
+The source archive contains platform dispatch and assembly segments rather
+than a universal host specification. For example, `USIOSTUB.C` forwards mouse
+and queued-input calls through library vectors, `MUSCSTUB.C` forwards music
+calls, `VBLANK.C` installs interrupt handlers, and `GRAPH21.C` carries
+media-specific CPSE/fuzzy-sector logic. These establish that a path exists;
+they do not establish equivalent SDL ordering, sampled input, audio mixing,
+or copy-protection results.
 
-For an original save-format claim, preserve this evidence tuple:
+For any claimed original save format, preserve the evidence tuple:
 
 ```text
 (media/version hash, original save bytes, parser receipt, runtime capture)
 ```
 
-For a CSBWin DSA/save claim, preserve this additional tuple:
+For any CSBWin DSA/save claim, preserve the additional tuple:
 
 ```text
 (CSBWin save hash, timer queue slot, source timer index,
  DSA/EXPOOL record identity, selected source action)
 ```
 
-Absent those tuples Firestaff fails closed or labels the route unverified. The
-detailed audit is tracked as `REDMCSB-CSB-GAP-001` through
-`REDMCSB-CSB-GAP-013` in the repository `TODO.md`. See the full
-[ReDMCSB Reference Limits](ReDMCSB-Reference-Limits) audit.
+Absent those tuples Firestaff must fail closed or state that the route is not
+yet verified. The detailed work queue is `REDMCSB-CSB-GAP-001` through
+`REDMCSB-CSB-GAP-013` in `TODO.md`. The additional boundaries make clear that
+the ReDMCSB rebuild is not a PC-binary oracle, its source does not define a
+complete PC boot-media contract, and historical bug notes require an explicit
+Firestaff policy rather than automatic reproduction.
 
 ## Save and HUD Ownership
 

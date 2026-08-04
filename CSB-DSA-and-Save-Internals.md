@@ -79,3 +79,93 @@ phase cannot reuse DM1 art or an arbitrary palette index.
 
 The remaining broad interpreter and EXPOOL classes must be implemented from
 CSBWin evidence. They must not be filled in with a generic VM.
+
+## Real Package DSA Receipt
+
+`firestaff_csb_v1_csbwin_extended_dsa_handoff_probe` accepts only an original
+CSBWin `Dungeon.dat` and an original extended `csbgame*.dat` save. It verifies
+the production resume path publishes authenticated DSA actions and the saved
+level-index table into the same runtime owner, then scans decoded source Thing
+chains for a type-47 actuator whose selector resolves through that restored
+table to an authenticated action. It also requires a non-empty source TIMER
+heap and proves each serialized queue slot retains one exact live timeline
+receipt (time, function, priority, coordinates, cell, and effect) before the
+DSA owner is checked through one tick. This is queue correlation, not a claim
+that any saved timer dispatched or executed a DSA action; unsupported timer
+functions and DSA bytecode still fail closed at their existing boundaries. It
+does not generate a save, DSA record, selector, actuator, timer, or fallback
+action. Without both explicit paths (or `FIRESTAFF_CSBWIN_DUNGEON` and
+`FIRESTAFF_CSBWIN_SAVE`), it skips.
+
+## Admitted/Restored Timer Bridge
+
+`csb_v1_dsa_admitted_restored_timer_bridge` covers the handoff between an
+admitted (freshly executing) DSA timer and a restored (loaded-from-save)
+timer: both paths must resolve to the same source timer identity and queue
+slot before the bridge publishes state. This is tested alongside
+`csb_v1_dsa_parameter_message_save_handoff`, which restores
+`TT_ParameterMessage` handoff for function 101 across a save/resume boundary.
+
+## Combat Helper Opcodes
+
+Two DSA opcodes are tested as combat integration points rather than pure
+stack primitives:
+
+* **CausePoison** — poison application through the DSA action pipeline.
+* **CountInjury** — injury/wound tally fetch used by combat and HUD damage
+  paths.
+
+Both are covered by the 12 DSA test files (9255 lines, 117 unique operations)
+that make up Q-CSB-01, and both participate in the damage-character filter
+used by Q-CSB-08 combat tests (Grey Lord combat, projectile speed, F0247
+teleporter impact/retention, F0266 group move projectile receipt).
+
+## Save Test Coverage (32 files)
+
+Q-CSB-09 save/Utility Disk interop is covered by 32 test files spanning:
+
+* save header build and read;
+* native F0435 provenance (recorded only after a committed import, never on
+  a rejected candidate);
+* export/import round trips;
+* the CSBWin save loader boundary (GAMEBLOCK1/body import rejects malformed
+  non-empty DB11/EXPOOL tails before atomic runtime staging);
+* the utility save transaction path (Utility Disk import, edit, inventory,
+  dialogs, confirmations).
+
+15 of the 32 files are executable test binaries; the remainder are shared
+fixture/header support. All pass.
+
+## Viewport Test Coverage (47 files)
+
+Q-CSB-06 dungeon viewport geometry is covered by 47 viewport tests:
+
+* walls D0-D3, all four sides;
+* doors, including partly-open doors;
+* floor and ceiling ornaments;
+* pits, stairs, and teleporters;
+* center fields, custom backgrounds (11 variants), footprints, door frames;
+* projectile routing and metadata, item explosions.
+
+F0115 first-object native graphics use the G0209 weapon[46]/armour[58]/
+junk[52]/potion[21] tables with C10 blit (conditional horizontal flip).
+Creature groups use per-creature transparency (G0219
+`coordinateSet_transparentColor`) and D2/D3 palette remap tables
+(G0221/G0222). Item/explosion composition accepts only a hash-verified
+decoded `CSBGRAPHICS.DAT` surface and its source palette (C10 transparency);
+source-bound object drawers suppress the older icon/marker fallback when
+their real surface is unavailable.
+
+## Timer Queue Restart Boundary
+
+For a resumed CSBWin save, `TIMER` and `TimerQueue` remain source-owned data.
+Core export retains their original array indexes, heap topology, sequence words,
+and GAMEBLOCK2 timer counters only when every live timeline entry still has one
+exact saved queue-slot receipt. A fired, replaced, duplicated, or unmapped event
+breaks that receipt and causes CSBWin core export to reject rather than emitting
+a reconstructed queue that could look valid while changing restart behavior.
+
+At dispatch, a materialized CSBWin queue slot remains CSBWin-owned even if its
+live timer receipt no longer validates. Firestaff consumes that event instead of
+letting a numeric timer-function alias fall through to a generic M10 handler.
+Only a complete source receipt can authorize a CSBWin timer mutation.

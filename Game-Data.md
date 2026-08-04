@@ -1,55 +1,137 @@
 # Game Data
 
-Firestaff needs original game files supplied by the user.
+## Overview
 
-Default data directory:
+Firestaff requires original game data files to run each game. These files are **not included** in the release and must be obtained from your own copies of the original games. Game data files must never be committed to the repository.
 
-```text
+## Required Files by Game
+
+### Dungeon Master (DM1) — PC 3.4
+
+| File | Description |
+|------|-------------|
+| `GRAPHICS.DAT` | PC 3.4 graphics data (IMG3 format) |
+| `DUNGEON.DAT` | PC 3.4 dungeon data |
+
+Files are identified by content hash, not filename. The recursive scanner will find them in any directory structure.
+
+### Chaos Strikes Back (CSB) — PC 3.4
+
+| File | Description |
+|------|-------------|
+| `GRAPHICS.DAT` | CSB graphics data (**IMG1 nibble-RLE format**, not PC IMG3) |
+| `DUNGEON.DAT` | CSB dungeon data |
+
+**Important**: CSB's `GRAPHICS.DAT` uses the Amiga v3.1 IMG1 nibble-RLE container format, not the PC IMG3 format used by DM1. Do not substitute DM1 graphics data for CSB or vice versa.
+
+### Dungeon Master II: Skullkeep (DM2) — PC
+
+| File | Description |
+|------|-------------|
+| `GRAPHICS.DAT` | DM2 GDAT graphics data |
+| `DUNGEON.DAT` | DM2 G1 dungeon data (39,437 bytes for the PC version) |
+
+### Theron's Quest — PC Engine
+
+| File | Description |
+|------|-------------|
+| Track 02 BIN | Raw CD-ROM Track 02 binary (JP or US variant) |
+
+Theron's Quest uses record-based CD access, not an ISO filesystem. Firestaff requires the raw track binary from a CUE/BIN disc image. Both Japanese and US variants are supported with different stage-two record offsets (JP: 0x04df, US: 0x04e0).
+
+### DM Nexus — Sega Saturn
+
+| File | Description |
+|------|-------------|
+| `LEV00.DGN` – `LEV15.DGN` | Level geometry files |
+| `SN_FLOOR.MNS` | Static floor/ceiling material |
+| `SN_WALL.MNS` | Static wall material |
+| `MENU.BPK` | Menu assets (PRS3 compressed) |
+| `TITLE.CG` | Title screen |
+| `SNDLEV00.SAL` – `SNDLEV15.SAL` | Level audio |
+| `SNDLEV00.MAP` – `SNDLEV15.MAP` | Audio map selectors |
+| `SLEV00.BIN` – `SLEV15.BIN` | Level scripts |
+| `FACE.BIN` | Champion portrait data |
+| `STABG.BIN` | Status background |
+
+## Data Directory Layout
+
+Place game data in the platform-appropriate directory. The default data directory can be changed in Settings within the launcher.
+
+### macOS / Linux
+
+```
 ~/.firestaff/data/
 ```
 
-Recommended layout:
+### Windows
 
-```text
-~/.firestaff/data/dm1/
-~/.firestaff/data/csb/
-~/.firestaff/data/dm2/
-~/.firestaff/data/nexus/
-~/.firestaff/data/theron/
+```
+%USERPROFILE%\.firestaff\data\
 ```
 
-The layout is only a recommendation. Firestaff scans recursively and matches by
-hash, not only by file name.
+### iOS
 
-## Supported Containers
-
-The scanner can find supported game files inside common containers, including:
-
-- ZIP-compatible archives
-- ISO/BIN/IMG-style disc images
-- CUE sheets with data tracks
-- TAR/TGZ/GZ
-- LHA/LZH stored entries
-- CHD when `chdman` is installed
-- several other archive and disk-image formats through available local tools
-
-Virtual matches are materialized into Firestaff's local asset cache when a game
-needs ordinary files at runtime.
-
-## Required Files
-
-DM1, CSB, and DM2 require matching graphics and dungeon files.
-
-Nexus and Theron's Quest require their primary original media markers.
-
-Optional title, intro, logo, and audio files are used when found.
-
-## Scan From Command Line
-
-```bash
-firestaff --scan-data
-firestaff --scan-game-data
-firestaff --data-dir ~/Games/FirestaffData --scan-data
+```
+(App Sandbox)/Documents/Firestaff/data/
 ```
 
-The start menu also scans automatically and reports missing data before launch.
+Transfer files using the **Files** app (On My iPhone/iPad > Firestaff) or iTunes File Sharing.
+
+### Android
+
+```
+/sdcard/Documents/Firestaff/data/
+```
+
+Transfer files using a file manager app or USB connection.
+
+### Directory Layout (all platforms)
+
+```
+data/
+  dm1/data/
+    GRAPHICS.DAT
+    DUNGEON.DAT
+  csb/data/
+    GRAPHICS.DAT
+    DUNGEON.DAT
+  dm2/data/
+    GRAPHICS.DAT
+    DUNGEON.DAT
+  theron/
+    track02-us.bin
+    track02-jp.bin
+  nexus/
+    LEV00.DGN
+    ...
+    SN_FLOOR.MNS
+    SN_WALL.MNS
+    MENU.BPK
+    TITLE.CG
+    SNDLEV00.SAL
+    ...
+```
+
+On first launch, if no game data is found, Firestaff shows a popup explaining where to place files and how to change the data directory. A progress meter is displayed during scanning.
+
+## Environment Variables
+
+For tests and probes that need game data, set the appropriate environment variable:
+
+| Variable | Game | Example |
+|----------|------|---------|
+| `FIRESTAFF_DM1_DATA_DIR` | DM1 | `$HOME/.firestaff/data/dm1/data` |
+| `FIRESTAFF_CSB_DATA_DIR` | CSB | `$HOME/.firestaff/data/csb/data` |
+| `FIRESTAFF_DM2_DATA_DIR` | DM2 | `$HOME/.firestaff/data/dm2/data` |
+| `FIRESTAFF_THERON_TRACK02_US_BIN` | Theron's Quest (US) | `/path/to/us-track02.bin` |
+| `FIRESTAFF_THERON_TRACK02_JP_BIN` | Theron's Quest (JP) | `/path/to/jp-track02.bin` |
+| `FIRESTAFF_NEXUS_DATA_DIR` | DM Nexus | `$HOME/.firestaff/data/nexus` |
+
+## Data Verification
+
+Firestaff verifies all game data by content hash before use. If a file's hash does not match a known original, it is rejected. This ensures only authentic, unmodified game data is used — no synthetic or reconstructed data is accepted.
+
+## Legal Note
+
+Original game data files are copyrighted by their respective rights holders. Firestaff does not distribute any original game data. You must supply your own legally obtained copies.
