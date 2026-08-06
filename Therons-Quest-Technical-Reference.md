@@ -22,7 +22,10 @@ The verified JP/US Track 02 chain is:
 
 The resulting 218-entry manifest is structural provenance only. It has no
 object, level, palette, bitmap, or text meaning until loader control flow
-proves that meaning.
+proves that meaning. Separately, the authenticated US Track 02 user-data
+stream now yields a byte-verified 53-entry descriptor table at UD `0x619900`.
+That closes descriptor-byte provenance only; it does not decode the referenced
+graphics blocks or establish level/object semantics.
 
 ## Startup, Levels, and Saves
 
@@ -33,7 +36,8 @@ entry rather than producing a synthetic route.
 
 Level/object candidates are staged and committed atomically only when every
 original-data receipt validates. Descriptor proximity and repeated byte shapes
-are not semantic evidence.
+are not semantic evidence. The descriptor receipt is read from the real US
+BIN, while the game-owned consumer handoff remains open.
 
 The full-dungeon receipt now retains authenticated US and JP source-object
 records for all seven dungeons, including category, source index, link,

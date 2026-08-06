@@ -79,6 +79,15 @@ and JP media and for selecting the next disassembly target, but it deliberately
 does not bind category-local `type` fields to Firestaff item or inventory IDs.
 That binding remains blocked until the original consumer path is observed.
 
+## Authenticated US Descriptor Receipt
+
+The production source layer reads 53 six-byte records from UD `0x619900` in
+the authenticated US Track 02 MODE1 user-data stream. The focused regression
+extracts the user bytes from the real BIN and rejects any mismatch against the
+source-locked table. These records are a provenance receipt for the descriptor
+bytes only: they do not establish graphics compression, tile-bank ownership,
+palette binding, object IDs, or the game-owned later-level handoff.
+
 ## SRM Boundary
 
 Save Disk candidates require one valid gzip member with bounded header parsing,

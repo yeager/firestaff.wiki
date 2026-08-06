@@ -2,7 +2,8 @@
 
 Theron's Quest is the PC Engine CD game based on Dungeon Master. Firestaff
 accepts hash-verified original Track 02 data and is bringing up the title, Soul
-Room, level handoff, bitmap decoding, object tables and save routes. The
+Room, level handoff, bitmap decoding, object tables and save routes. It now
+also verifies the real US 53-entry Track 02 descriptor receipt. The
 current build has bounded parser/runtime slices; it is not yet a full
 gameplay-parity claim.
 
@@ -52,7 +53,9 @@ game-owned `$E009` data read. Missing or fallback graphics therefore cannot be
 presented as proof of real dungeon-table binding.
 
 The full-dungeon loader now retains authenticated US and JP source-object
-receipts and raw type-value censuses across all seven dungeons. These receipts
+receipts and raw type-value censuses across all seven dungeons. The descriptor
+receipt is byte-verified from the US BIN at UD `0x619900`; it does not decode
+the referenced graphics blocks. These receipts
 preserve category, source index, links, coordinates and raw bytes, including
 high values that exceed generic DMBUILDER ranges. They remain diagnostic only:
 no category-local type value is treated as a host item ID, inventory index or
