@@ -56,6 +56,19 @@ yet observed a game-owned `$E009` data read. Object and later-level records,
 bitmap/palette bindings, full handoff and public screenshot promotion remain
 open. It is not documented as fully playable yet.
 
+## Shared presentation priority
+
+The main project uses one evidence order for every game:
+
+1. **Startup** — authentic media admission, title/intro route and launch gate.
+2. **Menu** — source-bound navigation, options and game selection.
+3. **HUD** — real bitmap, palette, font and layout ownership.
+4. **Viewport** — source-backed map, object, creature, lighting and camera output.
+
+Each stage must be stable before the next one is described as complete. A
+working launcher, parser, or synthetic HUD fixture is not by itself proof of
+original-data gameplay.
+
 ## Codebase Statistics
 
 | Metric | Value |

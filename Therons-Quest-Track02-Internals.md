@@ -73,6 +73,12 @@ progression advance, `theron_v1_world_reset_for_dungeon()`, and quest-complete
 handling at the end of `move_party_internal()`. This remains real Track 02
 data decode, not synthesized object placement.
 
+The loader also exposes a source-category and raw-type census over the opaque
+category-4..10/14/15 occurrences. This is useful for comparing authentic US
+and JP media and for selecting the next disassembly target, but it deliberately
+does not bind category-local `type` fields to Firestaff item or inventory IDs.
+That binding remains blocked until the original consumer path is observed.
+
 ## SRM Boundary
 
 Save Disk candidates require one valid gzip member with bounded header parsing,

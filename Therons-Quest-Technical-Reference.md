@@ -35,6 +35,12 @@ Level/object candidates are staged and committed atomically only when every
 original-data receipt validates. Descriptor proximity and repeated byte shapes
 are not semantic evidence.
 
+The full-dungeon receipt now retains authenticated US and JP source-object
+records for all seven dungeons, including category, source index, link,
+position and raw bytes. A compact census preserves decoded raw type values,
+including high values outside generic DMBUILDER ranges. These values are
+diagnostic only; they are not host item IDs or inventory indices.
+
 SRM discovery validates gzip framing, optional header fields, CRC32, and ISIZE.
 Opaque original bodies remain unavailable until their layout is correlated with
 evidence. Firestaff-native export is no-replace atomic, protecting original

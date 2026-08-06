@@ -51,6 +51,13 @@ fresh authentic capture reached the BIOS CD-read path but did not observe a
 game-owned `$E009` data read. Missing or fallback graphics therefore cannot be
 presented as proof of real dungeon-table binding.
 
+The full-dungeon loader now retains authenticated US and JP source-object
+receipts and raw type-value censuses across all seven dungeons. These receipts
+preserve category, source index, links, coordinates and raw bytes, including
+high values that exceed generic DMBUILDER ranges. They remain diagnostic only:
+no category-local type value is treated as a host item ID, inventory index or
+live gameplay object until the original consumer path is proven.
+
 ## Technical Reference
 
 For PC Engine CD record handoffs, strict CUE validation, transactional routes,

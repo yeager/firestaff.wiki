@@ -56,6 +56,10 @@ For bugs and errors, see [Troubleshooting](Troubleshooting).
 - **CUE/BIN/ISO**: validation is strict; an ISO alone does not replace the
   record-based Track 02 source.
 
+The same fail-closed rule applies to all games: a parser receipt, generated
+asset pack, or fallback bitmap may support development diagnostics, but it is
+not presented as original-media parity or a public gameplay screenshot.
+
 ## Build and Platform
 
 - **GCC on macOS**: do not use `gcc` on macOS. Use the system `cc` (Clang).
