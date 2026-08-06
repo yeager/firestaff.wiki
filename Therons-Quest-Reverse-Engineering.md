@@ -1,5 +1,9 @@
 # Theron's Quest (PC Engine CD) — Reverse Engineering Wiki
 
+The current public claim is deliberately narrower than “playable”: parser,
+runtime and capture slices are verified, while the game-owned Track 02
+dungeon handoff is still open. See [Game Status](Game-Status).
+
 Theron's Quest is the PC Engine CD / TurboGrafx-CD "light" spin-off of Dungeon
 Master. Unlike DM1, CSB, and DM2, **there is no reconstructed reference
 source code** for Theron's Quest — all behavior is derived from disc

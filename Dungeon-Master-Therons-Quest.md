@@ -1,8 +1,10 @@
 # Dungeon Master: Theron's Quest
 
-Theron's Quest is the PC Engine CD game based on Dungeon Master. Firestaff works
-with original disc/Track 02 data and is bringing up the title, Soul Room, level
-handoff, bitmap decoding, object tables, and save routes.
+Theron's Quest is the PC Engine CD game based on Dungeon Master. Firestaff
+accepts hash-verified original Track 02 data and is bringing up the title, Soul
+Room, level handoff, bitmap decoding, object tables and save routes. The
+current build has bounded parser/runtime slices; it is not yet a full
+gameplay-parity claim.
 
 ## How to Play
 
@@ -27,8 +29,10 @@ Put your legally owned Theron's Quest data under:
 ~/.firestaff/data/theron/
 ```
 
-Keep the original disc image, CUE/BIN set, ISO, or extracted Track 02 data
-together. Firestaff scans by hash and can inspect supported containers.
+Keep the original disc image and its CUE/BIN set together. Firestaff scans by
+hash and can inspect supported BIN/CUE/ISO containers, but Theron uses
+record-based CD access rather than an ISO filesystem. An ISO alone does not
+replace the authenticated Track 02 path.
 
 Theron's Quest support depends on identifying the correct Track 02 media and
 related bitmap/level data. If a file was renamed, hash scanning can still find it
@@ -41,10 +45,11 @@ save conversion, keep a backup of the source save.
 
 ## Notes
 
-Theron's Quest support is active around real Track 02 bitmap decoding, Soul Room
-startup, dungeon selection, object-table semantics, and level handoff. Missing or
-fallback graphics usually means the current build has not consumed enough real
-Track 02 data for that route.
+Theron's Quest support is active around real Track 02 bitmap decoding, Soul
+Room startup, dungeon selection, object-table semantics and level handoff. The
+fresh authentic capture reached the BIOS CD-read path but did not observe a
+game-owned `$E009` data read. Missing or fallback graphics therefore cannot be
+presented as proof of real dungeon-table binding.
 
 ## Technical Reference
 

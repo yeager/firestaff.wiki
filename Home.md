@@ -1,6 +1,10 @@
 # Firestaff Wiki
 
-Firestaff reimplements five classic Dungeon Master game engines with source-level parity to the originals. It is a pure C application targeting macOS, Linux, Windows, iOS (AltStore Classic sideload), and Android, rendering via SDL3.
+Firestaff reimplements five classic Dungeon Master game engines with source-level
+parity targets. It is a pure C application targeting macOS, Linux, Windows,
+iOS (AltStore Classic sideload) and Android, rendering via SDL3. DM1 is the
+strongest playable target; the other games are documented by explicit
+source-lock and real-data gates.
 
 ## Supported Games
 
@@ -36,6 +40,9 @@ Firestaff reimplements five classic Dungeon Master game engines with source-leve
 - [Release Process](Release-Process) — versioning, CI/CD, release artifacts
 - [Parity Evidence](Parity-Evidence) — how source-lock documents work
 - [Game Data](Game-Data) — what original data files are needed and where to place them
+- [Game Status](Game-Status) — current whole-project readiness boundaries
+- [Known Issues](Known-Issues) — current limitations and workarounds
+- [CI and build notes](https://github.com/yeager/firestaff/blob/main/docs/CI.md) — live GitHub Actions checks
 
 ## Quick Links
 

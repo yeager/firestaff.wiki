@@ -1,5 +1,9 @@
 # Theron's Quest File Formats
 
+These format notes describe bounded, hash-checked observations. They are not
+yet a claim that every record is consumed by the game. The current handoff
+status is tracked on [Game Status](Game-Status).
+
 Theron's Quest targets the PC Engine / TurboGrafx-CD (Hudson Soft, 1992
 JP / 1993 US). CPU: HuC6280 (65C02 derivative) at 7.16 MHz.
 Resolution: 256x224. All multi-byte values are little-endian.

@@ -1,14 +1,17 @@
 # Game Status
 
-**Firestaff 3.0.214** -- updated 2026-08-01.
+**Firestaff main** -- status checked 2026-08-06. See the repository's
+[whole-project status](https://github.com/yeager/firestaff/blob/main/docs/PROJECT_STATUS.md)
+and [CI notes](https://github.com/yeager/firestaff/blob/main/docs/CI.md) for
+the canonical details.
 
 | Game | Platform | Reference Source | Engine Status | Playability |
 |------|----------|-----------------|---------------|-------------|
 | Dungeon Master | DOS PC 3.4 | ReDMCSB | Source-locked | Playable |
-| Chaos Strikes Back | DOS PC 3.4 | ReDMCSB | Engine complete | Playable |
-| DM2: Skullkeep | DOS PC | skproject | Engine complete | Playable |
-| Dungeon Master Nexus | Sega Saturn | None | Parsing/runtime proven | In progress |
-| Theron's Quest | PC Engine | None | Parsing/runtime proven | In progress |
+| Chaos Strikes Back | DOS PC 3.4 | ReDMCSB | Source-locked slices | Runtime hardening |
+| DM2: Skullkeep | DOS PC | skproject | Boot/data/presentation slices | Real-data hardening |
+| Dungeon Master Nexus | Sega Saturn | SH-2 disassembly | Parsing/runtime slices | Real-asset handoff |
+| Theron's Quest | PC Engine | PC Engine disassembly/CD analysis | Parser/runtime slices | Track 02 dungeon handoff |
 
 ## Dungeon Master
 
@@ -46,10 +49,12 @@ for the hardware analysis.
 
 ## Theron's Quest
 
-PC Engine data parsing is proven. Startup, rendering, mechanics, progression,
-save/load, and verification work exist. Track 02 CD-DA audio behavior and
-real-media startup are being hardened. The game shares fundamental mechanics
-with DM1 but has platform-specific differences in UI, audio, and data formats.
+JP and US Track 02 identity, parser, rendering, mechanics, progression,
+save/load and capture instrumentation are verified in bounded slices. A fresh
+authentic US capture reaches the System Card and BIOS CD-read path, but has not
+yet observed a game-owned `$E009` data read. Object and later-level records,
+bitmap/palette bindings, full handoff and public screenshot promotion remain
+open. It is not documented as fully playable yet.
 
 ## Codebase Statistics
 

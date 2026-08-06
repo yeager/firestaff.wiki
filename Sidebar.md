@@ -7,6 +7,7 @@
 - [Savegames](Savegames)
 - [Steam Deck](Steam-Deck)
 - [Game Status](Game-Status)
+- [CI and build notes](https://github.com/yeager/firestaff/blob/main/docs/CI.md)
 - [FAQ](FAQ)
 - [Known Issues](Known-Issues)
 - [Troubleshooting](Troubleshooting)

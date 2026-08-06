@@ -1,5 +1,10 @@
 # Theron's Quest Technical Reference
 
+Current status checked 2026-08-06: the authentic US Track 02 capture reached
+the System Card/BIOS CD-read path but observed zero game-owned `$E009` data
+reads. The record, object, level and bitmap sections below are bounded format
+evidence until that handoff is proven.
+
 ## Scope
 
 Theron's Quest is a PC Engine CD target. Firestaff accepts original Track 02

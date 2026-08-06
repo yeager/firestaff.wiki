@@ -1,5 +1,8 @@
 # Dungeon Master Nexus Technical Reference
 
+Current project status: Saturn data parsing and runtime slices are verified;
+positive real-asset handoff and full playability remain open.
+
 ## Scope
 
 Nexus targets the Saturn DMDF/DGN data family. The engine separates disc

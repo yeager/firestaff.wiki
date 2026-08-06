@@ -1,5 +1,8 @@
 # Known Issues
 
+Status checked 2026-08-06. For the complete game-by-game matrix, see [Game
+Status](Game-Status).
+
 Known limitations and incomplete areas in Firestaff 3.0.214 (2026-08-01).
 For bugs and errors, see [Troubleshooting](Troubleshooting).
 
@@ -44,12 +47,14 @@ For bugs and errors, see [Troubleshooting](Troubleshooting).
 
 ## Theron's Quest
 
-- **Playability hardening**: Theron's Quest is playable but still being
-  hardened. Some edge cases in progression and quest-block state may remain.
-- **Track 02 CD-DA**: real-media startup and Track 02 audio behavior are
-  being finalized.
-- **CUE validation**: disc image format validation (CUE/BIN) is being
-  tightened.
+- **Track 02 handoff**: the authentic capture reaches the BIOS CD-read path,
+  but a game-owned `$E009` data read has not yet been observed.
+- **Record semantics**: object/later-level records and bitmap/palette bindings
+  remain bounded parser work until the handoff is proven.
+- **Screenshots**: no Theron capture is eligible for public screenshots while
+  the provenance gate reports no semantic loader evidence.
+- **CUE/BIN/ISO**: validation is strict; an ISO alone does not replace the
+  record-based Track 02 source.
 
 ## Build and Platform
 
