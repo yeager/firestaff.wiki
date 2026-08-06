@@ -3,8 +3,10 @@
 ## DONE
 
 The retail Japanese corpus at `FIRESTAFF_NEXUS_DATA_DIR` contains sixteen
-`SNDLEV00` through `SNDLEV15` SAL/MAP pairs. Each MAP has a 24-byte leading
-region, a sequence of eight-byte records, and an `ffff` terminator. The
+`SNDLEV00` through `SNDLEV15` SAL/MAP pairs. Per DMWeb's
+`DecodeSNDLEVxxMAP`, each MAP is a sequence of eight-byte records beginning
+at byte zero and ending with an `ffff` terminator; the verified files are
+66–90 bytes, so there is no 24-byte leading file header. The
 implemented record route retains only the observed fields: raw selector byte,
 raw attribute byte, big-endian SAL offset, and big-endian SAL size. It accepts
 a selector only when it occurs exactly once and its complete SAL window is in
@@ -25,7 +27,11 @@ requested from this result.
 playback time. This is purely a host-owned binding mechanism — it does not
 assign Saturn event meaning to any selector value. Until original Saturn
 event→selector evidence is available, every entry stays unmapped and the
-dispatch table is fail-closed.
+dispatch table is fail-closed. The runtime receipt has a separate
+`event_dispatch_source_verified` admission bit: even a canonical SAL decode
+and matching `SDDRVS.TSK` identity remains `blocked-event-dispatch` until an
+original Saturn event→MAP trace proves the dispatch owner. MAP windows and
+selector bindings remain diagnostic in the meantime.
 
 ## TODO
 

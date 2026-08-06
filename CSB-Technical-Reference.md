@@ -1,9 +1,5 @@
 # Chaos Strikes Back (CSB) Technical Reference
 
-Current project status: CSB has source-locked engine slices and active
-end-to-end real-data hardening. “Complete” below refers to the listed CSB
-work-queue slices, not a blanket claim of finished parity.
-
 ## Scope
 
 CSB uses ReDMCSB as its main reference and CSBWin for CSB-specific save,

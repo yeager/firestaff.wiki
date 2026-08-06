@@ -4,11 +4,6 @@
 
 Firestaff requires original game data files to run each game. These files are **not included** in the release and must be obtained from your own copies of the original games. Game data files must never be committed to the repository.
 
-The scanner identifies supported data by content hash and searches the
-configured root recursively. ZIP and supported ISO/BIN containers can be
-reported through virtual paths; each game's runtime still applies its own
-format and provenance gates.
-
 ## Required Files by Game
 
 ### Dungeon Master (DM1) — PC 3.4
@@ -42,11 +37,7 @@ Files are identified by content hash, not filename. The recursive scanner will f
 |------|-------------|
 | Track 02 BIN | Raw CD-ROM Track 02 binary (JP or US variant) |
 
-Theron's Quest uses record-based CD access, not an ISO filesystem. Firestaff
-requires the raw Track 02 binary from a CUE/BIN disc image. Both Japanese and
-US variants are recognized with different stage-two record offsets (JP:
-`0x04df`, US: `0x04e0`). An ISO can assist inspection, but it is not a
-substitute for the authenticated Track 02 handoff.
+Theron's Quest uses record-based CD access, not an ISO filesystem. Firestaff requires the raw track binary from a CUE/BIN disc image. Both Japanese and US variants are supported with different stage-two record offsets (JP: 0x04df, US: 0x04e0).
 
 ### DM Nexus — Sega Saturn
 

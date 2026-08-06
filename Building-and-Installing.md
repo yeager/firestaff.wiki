@@ -2,11 +2,6 @@
 
 ## Build from Source
 
-The live workflow builds and tests Ubuntu, macOS and Windows. It also runs
-strict warnings, asset hygiene, headless probes and a deterministic hash
-comparison. See the repository's [CI notes](https://github.com/yeager/firestaff/blob/main/docs/CI.md)
-when a hosted run is cancelled or fails.
-
 ### Requirements
 
 - CMake 3.20+

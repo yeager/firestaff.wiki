@@ -1,9 +1,5 @@
 # Dungeon Master II: Skullkeep Technical Reference
 
-Current project status: DM2 has broad boot, GDAT, presentation, HUD,
-movement and mechanics slices. Real-data V1 dungeon/render parity remains
-active work.
-
 ## Scope
 
 DM2 V1 follows skproject. It is independent from the DM1/CSB compatibility

@@ -1,8 +1,5 @@
 # Dungeon Master (DM1) Technical Reference
 
-Current project status: DM1 is the strongest playable, source-locked target.
-The other game status pages must not be inferred from this reference.
-
 ## Scope
 
 DM1 V1 targets the PC 3.4 data model. Behavior is source-locked to ReDMCSB:

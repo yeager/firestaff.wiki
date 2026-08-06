@@ -1,10 +1,5 @@
 # Theron's Quest Track 02 Internals
 
-The latest authentic capture proves transport through the System Card and
-BIOS CD-read path, not semantic dungeon consumption. Do not promote the
-opaque descriptor records below to object, level or palette meanings without a
-game-owned consumer receipt.
-
 ## Why the Disc Is Not an ISO Filesystem
 
 PC Engine System Card software works with record numbers relative to a CD base.
