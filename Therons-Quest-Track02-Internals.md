@@ -54,6 +54,33 @@ still byte-faithful and unclassified: no tile meanings, objects, or visuals
 are inferred. Its receipt explicitly blocks fallback visuals and keeps both
 the extension and tail unpromoted.
 
+Each of the seven later-level spans now also has a source-locked resource
+frame. The retail `$23AD` routine reads the little-endian word at resource
+offset `+2`, treats `word - 5` as the remaining bitstream byte count, and
+starts reading after the six-byte header. Firestaff verifies this framing for
+all seven US and all seven JP blocks and retains the exact header, bounded
+bitstream slice, and user-data end offset in the runtime receipt. The first
+two header bytes are deliberately still opaque:
+the static caller has not proven them to be a destination address or level
+identifier, and no map/tile/palette semantics are promoted from that shape.
+
+## Stage-2 bank and destination contract
+
+The authenticated US and JP retail projections also contain the same generic
+resource-command handler at HuC6280 `$4C3F` (162 bytes, FNV-1a
+`46360d97`). Its source order fills four MPR values at `$3b7e-$3b81` from a
+selected four-byte table row, runs the source-owned variable-bit path, then
+hands the result to the copy helper with source `$3002/$3003 = $6000`,
+destination `$3004/$3005` from the command record, and produced length
+`$3006/$3007`.
+
+This is static proof of the bank-table and destination-register contract. It
+is still a generic command handler: the level-specific table row, command
+index, source record and executing-PC/source-LBA join have not been captured.
+The seven real level blocks therefore remain framed opaque inputs; they are
+not promoted to map, object, tile, bitmap or palette data. See
+[`tqr_v1_stage2_resource_handler_disassembly_2026-08-06.md`](../source-lock/tqr_v1_stage2_resource_handler_disassembly_2026-08-06.md).
+
 ## Multi-Level Object Table
 
 `theron_v1_track02_read_object_table()` now bounds decoded records against the
@@ -72,21 +99,6 @@ records to every loaded level of a dungeon, and
 progression advance, `theron_v1_world_reset_for_dungeon()`, and quest-complete
 handling at the end of `move_party_internal()`. This remains real Track 02
 data decode, not synthesized object placement.
-
-The loader also exposes a source-category and raw-type census over the opaque
-category-4..10/14/15 occurrences. This is useful for comparing authentic US
-and JP media and for selecting the next disassembly target, but it deliberately
-does not bind category-local `type` fields to Firestaff item or inventory IDs.
-That binding remains blocked until the original consumer path is observed.
-
-## Authenticated US Descriptor Receipt
-
-The production source layer reads 53 six-byte records from UD `0x619900` in
-the authenticated US Track 02 MODE1 user-data stream. The focused regression
-extracts the user bytes from the real BIN and rejects any mismatch against the
-source-locked table. These records are a provenance receipt for the descriptor
-bytes only: they do not establish graphics compression, tile-bank ownership,
-palette binding, object IDs, or the game-owned later-level handoff.
 
 ## SRM Boundary
 

@@ -1,5 +1,9 @@
 # Theron's Quest Technical Reference
 
+> **Status reviewed 2026-08-06.** JP/US Track 02 identity and several loader
+> receipts are real-data verified. Game-owned dungeon handoff, object/level
+> semantics, bitmap/palette binding and packaged-app capture remain open.
+
 ## Scope
 
 Theron's Quest is a PC Engine CD target. Firestaff accepts original Track 02
@@ -22,10 +26,7 @@ The verified JP/US Track 02 chain is:
 
 The resulting 218-entry manifest is structural provenance only. It has no
 object, level, palette, bitmap, or text meaning until loader control flow
-proves that meaning. Separately, the authenticated US Track 02 user-data
-stream now yields a byte-verified 53-entry descriptor table at UD `0x619900`.
-That closes descriptor-byte provenance only; it does not decode the referenced
-graphics blocks or establish level/object semantics.
+proves that meaning.
 
 ## Startup, Levels, and Saves
 
@@ -36,14 +37,14 @@ entry rather than producing a synthetic route.
 
 Level/object candidates are staged and committed atomically only when every
 original-data receipt validates. Descriptor proximity and repeated byte shapes
-are not semantic evidence. The descriptor receipt is read from the real US
-BIN, while the game-owned consumer handoff remains open.
+are not semantic evidence.
 
-The full-dungeon receipt now retains authenticated US and JP source-object
-records for all seven dungeons, including category, source index, link,
-position and raw bytes. A compact census preserves decoded raw type values,
-including high values outside generic DMBUILDER ranges. These values are
-diagnostic only; they are not host item IDs or inventory indices.
+The JP Track 02 champion cluster has a separate source receipt at raw offset
+`0x0B3D98`. It validates eight newline/NUL-framed records against the JP BIN
+identity and decodes the A–P nibble fields for HP, stamina, mana, attributes
+and skill levels. This is data-format evidence only: the US BIN has no proven
+equivalent text consumer, and portraits or live gameplay ownership are not
+inferred from the JP records.
 
 SRM discovery validates gzip framing, optional header fields, CRC32, and ISIZE.
 Opaque original bodies remain unavailable until their layout is correlated with
