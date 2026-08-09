@@ -287,20 +287,23 @@ byte  15     : height (BE uint8)
 bytes 16..19 : reserved/zero, except byte 19 = pixel-mode flag
 ```
 
-### PRS3 compression
+### PRS3 compression and byte decoder
 Every PRS3 sub-header is 12 bytes: magic `'PRS3'`, a constant BE version
 word `0x00000001`, then a BE `pixel_count` (== width × height in every
-observed entry). **The PRS3 compression algorithm itself remains
-unsupported/undecoded** — the header defines an extensive ladder of
-evidence-only probes (never a working decoder) to characterize it without
-claiming semantics:
+observed entry). The reviewed DMWeb `DecodePRS3` grammar is implemented as a
+bounded byte decoder and passes the authenticated retail `MENU.BPK` corpus:
+all 162 PRS3 entries decode to their declared pixel counts. This is a byte-
+format result, not a Saturn presentation result:
 
 - `nexus_v1_bpk_archive_prs3_payload_evidence` — leading BE u32 tracks
   payload size closely (`header_minus_payload` typically 4-7 bytes),
   byte-frequency and 4-quadrant byte-class histograms per entry.
 - `nexus_v1_bpk_archive_prs3_stream_plan` / `_prs3_compression_descriptor` —
-  bounded, source-locked framing of the compressed span (offset/length/hash)
-  without decoding it.
+  bounded, source-locked framing of the compressed span (offset/length/hash).
+- `nexus_v1_bpk_archive_decode_surface` — applies the DMWeb byte grammar to
+  the real indexed PRS3 streams and emits decoded-byte receipts. The
+  directory bounds, declared pixel count and decoder result are checked by
+  `test_nexus_v1_bpk_archive`.
 - `nexus_v1_bpk_archive_prs3_candidate_evidence[_with_bit_order]` — trial
   literal/back-reference opcode grammar evaluated in both LSB-first and
   MSB-first control-bit orders, diagnostic only.
@@ -310,15 +313,15 @@ claiming semantics:
 - `nexus_v1_bpk_archive_prs3_opcode_prefix_witness` — walks a bounded
   number of trial opcodes, recording consumed control/operand bytes.
 - `nexus_v1_bpk_archive_prs3_decoded_output_proof_gate` — the terminal gate:
-  even a caller-supplied decoded sidecar matching by exact byte count and
-  FNV-1a64 **cannot** authorize runtime upload without independent original
-  Saturn opcode-grammar provenance (`decoder_promoted` stays 0 throughout
-  every evidence path in this header).
+  the promoted decoder authorizes only source-indexed bytes. Exact byte count
+  and FNV-1a64 receipts do **not** authorize palette application, CLUT upload,
+  VDP1 command emission, destination placement, or runtime drawing; those still
+  require an independent original Saturn capture.
 
-All decode/render/upload routing enums (`Nexus_V1_BpkRuntimeRenderRoute`,
-`Nexus_V1_BpkRuntimeDecodeRoute`, `Nexus_V1_BpkRuntimeUploadRoute`) have
-explicit `BLOCKED_PRS3` states — the engine fails closed on PRS3 content
-system-wide until the codec is proven.
+Render/upload routing retains explicit `BLOCKED_PRS3`/presentation-gated
+states. `Nexus_V1_BpkRuntimeDecodeRoute` may now be `READY_DECODED` for the
+authenticated retail corpus, but no decoded pixels are handed to the renderer
+until Saturn palette, CLUT, VDP1 command, and placement ownership are captured.
 
 ### Surface classes
 `Nexus_V1_BpkSurfaceClass` maps the mode byte (offset 19) to a pixel
@@ -453,7 +456,7 @@ reimplementation built on top of them.
 | `Nexus_V1_DgnFloorItem/FloorDecor/FloorSensor/Alcove/WallDecor/WallSensor` | `nexus_v1_dgn.h` | Structure1F fixed-size sub-records |
 | `Nexus_V1_0DmstrtStructureReceipt` | `nexus_v1_0dmstrt_structure_admission.h` | Boot-image byte-partition provenance receipt |
 | `Nexus_V1_BpkArchiveInfo/BpkEntry/BpkEntryPrefix` | `nexus_v1_bpk_archive.h` | MENU.BPK directory/entry framing |
-| `Nexus_V1_BpkPrs3Info/StreamPlan/PayloadEvidence/CandidateEvidence/FramedEvalEvidence/OpcodePrefixEvidence/DecodedOutputProofReceipt` | `nexus_v1_bpk_archive.h` | PRS3 evidence ladder (never a working decoder) |
+| `Nexus_V1_BpkPrs3Info/StreamPlan/PayloadEvidence/CandidateEvidence/FramedEvalEvidence/OpcodePrefixEvidence/DecodedOutputProofReceipt` | `nexus_v1_bpk_archive.h` | PRS3 byte-decoder/evidence ladder; decoded output remains presentation-gated |
 | `Nexus_V1_BpkRuntimeRenderReceipt/DecodeReceipt/UploadReceipt/UploadRow` | `nexus_v1_bpk_archive.h` | Fail-closed render/decode/upload routing |
 | `Nexus_V1_MnsJoint/MnsMesh/MnsVertex/MnsFace/MnsTextureDesc` | `nexus_v1_mns.h` | MNS skeletal mesh |
 | `Nexus_V1_MnsMotnFrame/MnsMotnTable/MnsAnimState/MnsJointPose/MnsPose` | `nexus_v1_mns.h` | MNS keyframe animation runtime |
