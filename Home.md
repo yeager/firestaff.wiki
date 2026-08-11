@@ -3,7 +3,8 @@
 > **Status reviewed 2026-08-11.** Firestaff has five active game targets.
 > DM1 V1 is the strongest playable route; CSB, DM2, Nexus and Theron are
 > documented as source-locked or real-data bring-up work where the end-to-end
-> boundary is still open. See [Project status](https://github.com/yeager/firestaff/blob/main/docs/PROJECT_STATUS.md) and the
+> boundary is still open. See [Project status](https://github.com/yeager/firestaff/blob/main/docs/PROJECT_STATUS.md),
+> [preservation status](../PRESERVATION_STATUS_2026-08-11.md) and the
 > [documentation index](../DOCUMENTATION_INDEX.md) for the canonical matrix.
 
 Firestaff reimplements five classic Dungeon Master game engines with source-level parity to the originals. It is a pure C application targeting macOS, Linux, Windows, iOS (AltStore Classic sideload), and Android, rendering via SDL3.
