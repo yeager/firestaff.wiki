@@ -29,7 +29,7 @@ checks. They are not a claim of end-to-end real-data playability:
 | Q-CSB-06 | Dungeon viewport geometry | 47 viewport tests: walls D0-D3 all sides, doors, partly-open doors, ornaments, floor/ceiling, backgrounds, center fields, footprints, projectile routing, item explosions |
 | Q-CSB-07 | Thing/sensor runtime | 38 sensor/teleporter tests (37 pass, 1 game-data-dependent): F0267-F0276 sensor families, F0247 teleporter/projectile impact, Lord Chaos teleport direction, teleporter rotation |
 | Q-CSB-08 | Combat and movement runtime | Grey Lord combat, projectile speed, F0247 teleporter impact/retention, F0266 group move projectile receipt, F0115 projectile viewport rendering |
-| Q-CSB-09 | Original saves and Utility Disk | 32 save/utility test files (15 tests pass): save header build/read, native F0435 provenance, export/import, CSBWin save loader boundary, utility save transaction |
+| Q-CSB-09 | Original saves and Utility Disk | 32 save/utility test files (15 tests pass): save header build/read, native F0435 provenance, export/import, CSBWin save loader boundary, Utility Disk transaction, stock CSBWin menu/CLI resume |
 | Q-CSB-10 | Media, input and expansion packages | 17 test files, all passing: package identity, sound filter, expansion save identity; keyboard commands test exists (3 game-data-dependent failures) |
 
 ## Startup and Dungeon
@@ -41,6 +41,86 @@ are not recolored DM1 assets. M12 passes a verified package session to M11.
 The M10 F0267 route owns live loaded Thing chains, including cross-level pit
 and teleporter movement. It preserves source-tail ordering and restores the
 prior current-level context after a transfer.
+
+### Archive and ADF launch ownership
+
+CSB archive and ADF media are scanned as virtual members, but they are never
+used as a flat mixed-platform data directory at launch. When a player selects
+a verified CSB edition, M12 materializes only that edition's required members
+into its version-private local runtime cache and passes that cache to M11.
+The cache is hash-verified and invalidated when its source member changes.
+
+This matters for shared game libraries: an Amiga 3.1 title program and its
+`GRAPHICS.DAT`/`DUNGEON.DAT` must not be combined with PC, Atari ST, or FM
+Towns files found beside the archive. The source archive remains untouched;
+the cache is local derived data and is not game media to commit or distribute.
+The opt-in CTest `csb_v1_amiga31_m12_m11_real_media_handoff` can be enabled
+with `FIRESTAFF_CSB_AMIGA31_DATA_DIR` pointing at a directory containing the
+verified Amiga 3.1 ADF or archive. It selects the Amiga package in M12,
+verifies its private cache members, and requires M11's native title-to-runtime
+handoff; without supplied original media it reports an explicit skip.
+
+The matching CLI regression accepts either form too. It first proves the
+native startup page, then runs the source-visible title sequence into the
+verified campaign runtime. For A31M this includes APPB's original English-box
+mouse-release after `TITL.DAT`; a boot-probe `click:x:y` now emits both the
+normal press and release, exactly as the SDL route does. The probe fixes its
+presentation to 320x200 so the source coordinates remain deterministic.
+
+The corresponding Atari ST row,
+`csb_v1_atari_st_m12_m11_real_media_handoff`, is enabled by
+`FIRESTAFF_CSB_ATARI_ST_ROOT`. It separately verifies selection and
+materialization of the original Atari package, the ANIMATE.SCR/DAT 50 Hz VBlank
+sequence, and the first native FTLCODE runtime frame. The existing
+`csb_v1_atari_mini_runtime_archive` test covers the original `MINI.DAT`
+resume path from the archive without adding a synthetic save.
+
+The same Atari archive also preserves the retail **Save Disk** as a 720 KiB
+MSA/FAT12 medium. Its root directory is genuinely empty: it is formatted
+media awaiting the game’s native save transaction, not a carrier for a hidden
+`CSBGAME.DAT`. The skip-safe `csb_v1_atari_save_disk_archive` test extracts
+only that member, decodes the MSA container, inventories the root directory,
+and requires the zero-file result. Firestaff must report this as *no saved
+session* and must never invent a replacement save merely to launch it.
+
+FM Towns is treated the same way even though its retail archive contains a
+large CD image: temporary expansion happens inside the selected edition's
+Firestaff cache. On success it is atomically promoted to `FMTOWNS.IMG`; on
+failure the staging file is removed. The directory containing the original
+ZIP/RAR remains read-only from Firestaff's point of view.
+
+### PC-9801 HDM preservation receipt (unsupported)
+
+PC-9801 CSB 3.1 is preserved as its own Japanese HDM/floppy family, never as
+PC, Atari ST, or FM Towns data. It is intentionally unsupported by Firestaff:
+it cannot be selected or launched from the menu or CLI. The byte classifier reads the actual FAT12
+root directory using the PC-98 2HD geometry: this corpus stores 1024-byte
+sectors and its root begins after one reserved sector plus two two-sector FATs
+(offset 5120). A verified root contains `CJDATA` and `CSBGAME`; `FIRES` may
+also be present. The classifier reports these directory-slot offsets and the
+`pc98-2hd-raw` media shape.
+
+It deliberately leaves the original-versus-cracked and protection fields
+unknown for this route. `CSBGAME`'s documented protection offset is relative
+to the executable payload, not to its root-directory entry; adding it to a
+directory offset would fabricate a result. On this corpus the offset is beyond
+the compressed `CSBGAME` file length, so correct classification also needs
+bounded FAT-chain extraction and LZEXE expansion. Those steps, file hashes,
+the PC-98 three-light-level presentation, native input, and a runtime launch
+remain separate proof gates. The receipt test accepts a supplied HDM path or
+standard input, so an archive member can be checked without leaving extracted
+game data on disk.
+
+### Amiga 3.5 CAPS/IPF preservation boundary
+
+The available Amiga 3.5 CTRaw corpus is not an ADF: each game/utility image
+starts with the `CAPS` container signature and contains CAPS/IPF flux-track
+records. Those records are evidence of protected original floppy media, not
+flat AmigaDOS sectors from which `GRAPHICS.DAT`, `DUNGEON.DAT`, or program
+files may be guessed. Firestaff therefore reports this form as unsupported
+until a bounded CAPS/IPF decoder can prove its sector reconstruction against
+an original 3.5 corpus. It must not relabel the files as ADF, borrow a 3.1
+cache, or use a cracked/hard-disk replacement as a silent fallback.
 
 ## CSB graphics formats
 
@@ -89,10 +169,15 @@ source-owned C14/C49 entries rather than degrading to invented melee.
 ## Save Ownership
 
 Save interop is anchored on F0435 native provenance, export/import round
-trips, the CSBWin save loader boundary, and the utility save transaction path
-(32 save/utility test files). CSBWin GAMEBLOCK1/body import rejects malformed
-non-empty DB11/EXPOOL tails before atomic runtime staging and records
-source-file provenance only after commit.
+trips, the CSBWin save loader boundary, and the Utility Disk transaction path
+(32 save/utility test files). A stock, mixed-case CSBWin `Game/CSB` directory
+is tested end-to-end through both the start menu and direct `--game csb --save`
+launch: matching Atari ST media remains the selected runtime owner, while the
+complete legacy save body supplies the resume state. CSBWin GAMEBLOCK1/body
+import rejects malformed non-empty DB11/EXPOOL tails before atomic runtime
+staging and records source-file provenance only after commit. This evidence is
+limited to the legacy non-extended save; Extended Features/DSA handoff and
+effects remain separately authenticated and fail closed without their corpus.
 
 ## Reference Limits
 
