@@ -35,10 +35,11 @@ ls include/csb_v1_* | sort # 245 files
 
 ## 2. IMG1 Graphics Format (Amiga)
 
-CSB's original PC data file is `CSBGRAPHICS.DAT`, but it is **not** encoded
-like DM1's PC `GRAPHICS.DAT`. It uses the Amiga v3.1 **IMG1 nibble-RLE**
-format inherited from the CSB Amiga release, wrapped in a big-endian
-`DMCSB2` container.
+CSB has no original PC/DOS release. `CSBgraphics.dat` is a CSBWin custom
+override file, not an original PC data file. The original Amiga v3.1 graphic
+stream uses **IMG1 nibble-RLE**, wrapped in a big-endian `DMCSB2` container;
+it is deliberately kept distinct from DM1 PC `GRAPHICS.DAT` and from the
+CSBWin override format.
 
 ### Container header
 
@@ -223,6 +224,23 @@ behavior (DSA execution, extended timers).
 
 Test coverage: 32 save/Utility Disk files (Q-CSB-09), 15 of which are
 executable test binaries; all pass.
+
+For a legacy CSBWin source artifact, `csb_v1_runtime_export_csbwin_source_save_to_path()`
+is intentionally a provenance-checked byte copy with source-slot backup
+rotation. `csb_v1_runtime_export_csbwin_core_save_to_path()` writes the
+complete legacy body only while every live event still has its original source
+receipt. The verified legacy path retains the exact TIMER-record width, raw
+CSBWin queue order, and complete saved-dungeon tail separately from
+DB11/EXPOOL state, after the tail prefix, DB0–DB15 spans, and terminal
+checksum pass. A stock `CSBGAME2.DAT` round-trips through independent runtime
+ownership and re-authenticates. ITEM16 ownership is restored without injecting
+new C37 entries because CSBWin `SaveGame.cpp` restores ITEM16 and TIMER data
+without calling `ProcessMonstersOnLevel()` in the resume branch.
+
+This is not yet a user-facing F0433 writer after play: a changed timer, heap
+position, dungeon record, or EXPOOL/DSA continuation needs a source-owned
+writer receipt. M11 therefore still rejects Save and Play for a mutated
+resumed CSBWin GAMEBLOCK instead of emitting an incomplete `CSBGAME*.DAT`.
 
 ### Timer queue restart boundary
 

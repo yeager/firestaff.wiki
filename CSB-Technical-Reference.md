@@ -3,7 +3,7 @@
 > **Status reviewed 2026-08-11.** CSB has native Amiga, Atari ST and FM Towns
 > media paths, broad source-locked engine coverage and ongoing end-to-end
 > runtime hardening. It has no original DOS release, so PC-shaped CSB data is
-> a reference/compatibility boundary rather than the default route.
+> source/disassembly evidence only, never a PC runtime route.
 
 ## Scope
 
@@ -178,6 +178,19 @@ import rejects malformed non-empty DB11/EXPOOL tails before atomic runtime
 staging and records source-file provenance only after commit. This evidence is
 limited to the legacy non-extended save; Extended Features/DSA handoff and
 effects remain separately authenticated and fail closed without their corpus.
+
+The current CSBWin write boundary is deliberately narrower than its resume
+boundary. Firestaff can make a byte-identical, provenance-checked copy of an
+authenticated legacy CSBWin save. For the unmodified, verified legacy
+`CSBGAME2.DAT` route, it also exports a complete re-authenticating body: the
+original 10-byte TIMER width, raw CSBWin queue representation, and complete
+32,655-byte saved-dungeon tail are retained as separate checksummed receipts
+and are never reclassified as DB11/EXPOOL. This is an import/export identity
+proof, not general F0433 Save and Play: once Firestaff mutates a live session,
+every changed timer, heap position, dungeon byte, and optional EXPOOL/DSA
+payload still needs a source-owned writer receipt. Native saving after such
+mutation remains fail closed rather than producing a plausible but incomplete
+`CSBGAME*.DAT`.
 
 ## Reference Limits
 
