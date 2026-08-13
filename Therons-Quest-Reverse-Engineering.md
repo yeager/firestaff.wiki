@@ -63,6 +63,42 @@ The naming convention `theron_v1_*` marks source-locked/provenance-bound
 modules tied to real disc bytes; `theron_v22_*`/`theron_v2_*` mark the
 modern presentation layer (equivalent role to `dm1v2` for DM1).
 
+The Track 02 dungeon loader retains each authenticated little-endian text
+word in live world state alongside the transient load receipt. This is a
+lossless source handoff only: the public world-text table remains empty until
+the original HuC6280 control-code consumer and its VDC destination are joined
+by disassembly or runtime capture.
+
+The same admission rule now applies to the VDC producer sidecar: the live
+transition receipt publishes `vdc_io_writes` and rejects a capture with no
+actual VDC write rows. This closes a provenance gap, but it does not identify
+which writes belong to text, BAT, square, HUD, object or gameplay consumers.
+
+**Fresh local replay (2026-08-13):** with the authenticated US Track 02 and
+System Card 3.0, the external-disk Mednafen replay produced 161 raw sectors,
+51 SCSI reads, 25 CD IRQ callbacks, 47 byte-exact FIFO-to-RAM receipts and
+65,536 VDC-I/O writes. The strict origin verifier passes all 47 receipts, but
+the same session has no game-owned FIFO-to-RAM receipt, spawn-consumer read or
+RNG window. This is transport provenance only; the raw capture remains local
+and is not a GitHub wiki artifact.
+
+**Cold-start capture boundary (2026-08-13):** a separate instrumented replay
+read 256 raw 2352-byte sectors from LBA 3234, but remained in the BIOS/CD
+reader. It produced no game-owned `$E009` dispatch, no CD/FIFO-to-RAM origin
+receipt and no RNG window. Its 512 reads in `$2600-$27FF` were zero-valued
+`$CB22` initialization reads, and its spawn sidecar stayed in `$20EC-$20EE`.
+This is a reproducible negative witness: it must not be combined with another
+session or used to unlock level, object, creature, combat, T700 or T900
+semantics. The raw sidecars and instrumented emulator remain on the external
+disk; only their hashes and conclusion are documented here.
+
+The full Theron CTest selection is now green on an external temporary volume:
+253 selected tests pass, including the three capture-gated tests when supplied
+with the local authenticated VRAM/VCE, Main-RAM, and CD-state fixtures. Six
+tests remain expected skips when those local fixtures are absent. This closes
+the test-environment blocker, not the semantic one: no game-owned dungeon
+handoff, spawn consumer, or RNG window is admitted yet.
+
 ---
 
 ## 2. PC Engine CD Layout

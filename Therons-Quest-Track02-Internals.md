@@ -35,6 +35,11 @@ manifest receipt, then rejects a mismatched or mutated record before startup
 state can advance. This is intentionally transport evidence only. It does not
 name a manifest entry as a level, object, bitmap, palette, sound, or script.
 
+The current authenticated Main-RAM replay remains init-only: `$2600-$27FF`
+contains 512 zero-valued `$CB22` reads and no `$C3A0` reader. Firestaff keeps
+parser admission separate from the `$2c54-$2c69` execution-window receipt, so
+this transport evidence does not open level/object rendering semantics.
+
 ## Startup and Route Transactions
 
 M12 carries strict CUE/Track02 provenance into M11. Startup title, stage,
@@ -87,6 +92,15 @@ MPR-derived physical destinations and the writer PC, which is required for
 the pending source/destination join. Its `dispatch_sequence=unbound` marker
 keeps the E009/CD-sector ownership boundary explicit. It is provenance only;
 it does not turn those writes into semantic game data.
+
+The longer authenticated replay also reaches the source-owned `$CC4C` path and
+its `$4644` preconsumer / `$4667` helper windows. The execution-window parser
+accepts this as provenance even when the bounded run does not visit `$C96B`;
+the strict spawn-admission parser still requires both windows, a valid
+`$B0E5` category, and the later source-owned writes. In the current replay all
+`$4667` samples have `$B3=$FF`, so the `$B3 & 7 == 4` RAM-loaded branch is not
+observed. No RNG, spawn, AI, T700 or T900 semantics are promoted from this
+window.
 
 ## Stage-2 bank and destination contract
 
