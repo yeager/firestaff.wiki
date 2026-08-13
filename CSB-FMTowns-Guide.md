@@ -71,6 +71,12 @@ and `--menu` launch, while
 `csb_v1_fmtowns_{en,ja}_m11_real_media_handoff` verifies the corresponding
 M11 language-private title, switch and Game-program handoff. They add no
 fixture bytes and report `SKIP` when the licensed disc is unavailable.
+When `FIRESTAFF_CSB_FMTOWNS_USER_SAVE` names a language-matched, original
+F0435 save, the native regression requires both direct `--save` and
+`--menu --save` followed by Enter to enter the live C03 game session. The
+explicit path is bound before either launch route builds its M12 intent, so
+the menu route cannot silently discard it. Neither route may replay
+`TITLE.ANM` or send F31 bytes through the Atari/CSBWin save readers.
 They disable SDL device playback only for headless test stability; source
 music and sound-route receipts remain part of the verified startup state.
 
@@ -158,6 +164,14 @@ generic Firestaff save format and does not admit unverified external candidates.
 
 ## Utility boundary
 
+Firestaff exposes the recovered C06 route explicitly in both launch surfaces:
+the start menu's **CSB Utility Disk (FM Towns)** entry and
+`firestaff --csb-utility-disk --data-dir <path>`. The CLI option implies CSB
+and FM Towns. Both routes first select a hash-verified F31 package, execute
+the normal C03 boot boundary, then enter C06; they fail closed when that
+package cannot be admitted. They are not aliases for the separate Atari R1
+Hint Oracle route (`--csb-hint-oracle`).
+
 `UTILE.EXP` and `UTILJ.EXP` are separate C06_CEDT programs. Their P3
 envelopes, six-label source pools, C09 icon palette, source-coordinate menu
 boxes, F31 M653 font material and planar `.CMP` portrait decoder are
@@ -188,14 +202,22 @@ F7004's `GAME` choice reloads only an F0435-valid selected slot.
 It does not authorize the rest of Utility. The source-family chooser and its
 A: medium gate were captured with the original F31J disc in Tsugaru running
 the verified Towns ROM set (`TBIOS_V31L22A`), then implemented only for the
-English font consumer. `F7004_LoadChampions` now presents
+narrow F31J selector and its ROM-bound Shift-JIS font consumer.
+`F7004_LoadChampions` now presents
 its native `GAME` / `PORTRAIT` / `CANCEL` choice before `PORTRAIT` opens the
 source-owned `CEDT008`/`CEDT013` picker. Make New Adventure remains closed:
 F7086/F7090 needs a verified source/destination dungeon transaction and the
 real F7020 equipped-object modifier removal, neither of which can be inferred
-from a party-only editor receipt. F31J's editor remains closed until the native
-Shift-JIS glyph consumer is recovered. Keep those routes modal until their
-specific owners are evidenced.
+from a party-only editor receipt. F31J's initial C06 chooser is now available
+in its captured 640×400 geometry when the user supplies an authorised
+`FMT_FNT.ROM` through `FIRESTAFF_FMTOWNS_FONT_ROM`. The later editor and save
+dialogs remain closed until their own source execution is recovered. Keep
+those routes modal until their specific owners are evidenced.
+
+When the active M11 canvas is 320×200, Firestaff presents that owned 640×400
+F31J source page by nearest-neighbour scaling. The native 640×400 indexed
+frame remains available to the presentation boundary; the scaling neither
+substitutes glyphs nor manufactures panel art.
 
 This C06 boundary is narrower than the direct in-game save route. M11 can
 read and update an explicitly selected, already admitted native
