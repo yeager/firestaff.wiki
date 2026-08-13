@@ -149,54 +149,6 @@ candidate and publishes the body, party and queue together. A failed
 preflight publishes none of them. Extended Features/DSA saves still require
 their separate source-owned world handoff.
 
-### CSBWin F0435 admission in the launcher
-
-The launcher and CLI admit a CSBWin resume only when all three conditions
-hold: the complete GAMEBLOCK body validates, its XOR key verdict is CSB, and
-the basename is an original CSB slot (`CSBGAME.DAT`, `CSBGAME2.DAT`,
-`CSBGAME3.DAT`, `CSBGAME4.DAT`, or `CSBGAME.BAK`). The boot receipt records
-the full-file FNV-1a and byte count from runtime provenance and rechecks them
-before live ticks and F9 reloads. `DMSAVE.DAT`/`.BAK`, unnamed copies,
-compact rosters and incomplete bodies therefore cannot become a CSB Resume
-candidate, even if they resemble a 512-byte CSBWin header.
-
-The stock CSBWin `Game/CSB` corpus is also an end-to-end regression: its
-mixed-case `graphics.dat`, `Dungeon.dat`, and `csbgame2.dat` complete the
-F0435 resume route through both `--game csb --save` and the ordinary start
-menu. The menu hands the hash-selected Atari ST edition forward to runtime
-preparation; a stale persisted menu selection cannot redirect that resume to
-the PC 3.4 profile. The receipt reaches the saved map and party pose before
-any live runtime tick. A separate runtime-frame check then verifies non-empty
-source C0128 viewport pixels at the native `(48,33)` 224x136 rectangle and
-compares every C232-owned HUD pixel with a fresh composition from the same
-selected `graphics.dat`. This proves one legacy, non-extended CSBWin body
-only; it supplies no Extended Features/DSA action, spell-filter, or
-world-effect evidence.
-
-The same real-save regression also drives the restored two-champion GAMEBLOCK
-through F1 then F2 twice. It proves that the source panel ordinal survives a
-GAMEBLOCK mirror refresh: F1 opens champion one, F2 switches to champion two,
-and a second F2 closes that same panel. Champion presence and stats remain
-GAMEBLOCK-owned; the open-panel ordinal is PANEL.C state and must not be
-replaced by the party leader during that refresh.
-
-For the Atari ST/CSBWin runtime, `CSBCode.cpp::ShowHideInventory` changes to
-`VM_INVENTORY` and first copies graphic C017 into the C0128 viewport at
-`(48,33)`, size `224x136`. `Character.cpp::DisplayBackpackItem` then calls
-`DrawItem` for raw M516 slots C00–C29: C232 `IconDisplay[8..37]` supplies the
-C017-local destination, while C232 `Word612` selects the matching C042–C048
-16x16 atlas cell. Firestaff now performs that same source-only composition for
-occupied slots from the restored GAMEBLOCK mirror. For C00–C05 it also follows
-`DisplayBackpackItem`'s preceding C033 normal or C034 wounded 18x18 frame,
-using the restored champion wound mask and the source transparency key 12.
-The real legacy-save
-regression reconstructs C017 plus every occupied atlas crop directly from the
-selected `graphics.dat` after both F1 and F2, then verifies that closing
-restores the complete C232 adventure HUD. Character-state, health/stamina/mana
-and the empty-slot special symbols remain closed because their source
-renderers are separate; no PC 3.4 inventory geometry or icon atlas is used as
-a substitute.
-
 ## Viewport Test Coverage (47 files)
 
 Q-CSB-06 dungeon viewport geometry is covered by 47 viewport tests:
