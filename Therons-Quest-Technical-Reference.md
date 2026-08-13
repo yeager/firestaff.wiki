@@ -46,6 +46,15 @@ and `0x26a85c`. This is raw source-byte overlap only: the savestate replay
 has no same-session CD-origin receipt, so no level/object or gameplay
 semantics are admitted.
 
+The latest same-process continuity replay produced 256 authenticated CD→RAM
+receipts, 32 game-owned `$E009` dispatches and 4,096 runtime-table rows after
+selecting the verified Theron state slot 6 and issuing Load State in the same
+real-SDL instrumented process. This closes the earlier process-continuity
+gap, but the runtime rows begin after explicit state injection. There is still
+no Track 02 source-LBA → RAM-write → record-mutation join, so the result does
+not promote level/object or gameplay semantics. The capture binary MD5 is
+`2d84469309f81c582ed59160493fa170`.
+
 ## Track 02 map-directory boundary
 
 The world handoff validates the complete authenticated Track 02 map directory
