@@ -205,3 +205,16 @@ text and guessed scroll markup are deliberately excluded.
 
 For strict CUE/record handling and Stage 2/3 receipts, see [Theron's Quest
 Track 02 Internals](Therons-Quest-Track02-Internals).
+
+## Natural interactive runtime receipt (2026-08-14)
+
+A fresh real-SDL instrumented process booted the authenticated US CUE and
+reached the runtime record-table consumer without savestate autoload. The
+capture contained 256 authenticated CD-to-RAM origin receipts, 32 game-owned
+`$E009` dispatches, and 4,096 runtime-table rows. The first runtime row
+contained the known `$611D` value `4080007098a8c8700020`.
+
+This is a live execution witness after authentic CD activity, not a semantic
+level/object promotion. The capture did not contain a FIFO-origin main-RAM
+consumer row and did not establish a source-LBA to `$6000`/`$611D` mutation
+join, so the production gate remains closed.
