@@ -159,6 +159,10 @@ identify the record as a level, square, object, creature, inventory or
 gameplay record, so those production gates remain fail-closed until an
 original semantic consumer and gameplay transaction are captured.
 
+The same `$C3A0` sidecar records raw observations at `$A9`, `$AB/$AC`, and
+`$2998/$299C`. They preserve the caller's table inputs for later source-locked
+analysis; Firestaff does not infer their semantic role from these values alone.
+
 With the authenticated US raw CUE/BIN, converted US ISO, JP CUE, r25 VDC/VCE
 pair, and CD sidecar supplied from the external disk, the Theron test suite
 is 45/45 green. Without those local inputs, five media-dependent tests remain
