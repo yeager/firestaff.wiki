@@ -159,6 +159,11 @@ identify the record as a level, square, object, creature, inventory or
 gameplay record, so those production gates remain fail-closed until an
 original semantic consumer and gameplay transaction are captured.
 
+With the authenticated US raw CUE/BIN, converted US ISO, JP CUE, r25 VDC/VCE
+pair, and CD sidecar supplied from the external disk, the Theron test suite
+is 45/45 green. Without those local inputs, five media-dependent tests remain
+intentional skips.
+
 Save Disk candidates require one valid gzip member with bounded header parsing,
 CRC32, and ISIZE validation. Unknown original bodies can be catalogued but are
 not restored until their structure is independently correlated. Firestaff-native
