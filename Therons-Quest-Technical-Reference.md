@@ -46,7 +46,11 @@ The capture hook now also retains reads from the wider disassembly-bound
 only physical bank `$1f`. The savestate replay confirms a `$C68C` read of
 `$611D` through `record-watch`, while still producing no authenticated
 CD-origin receipt in that session. This improves capture observability only;
-it does not open level/object or gameplay publication.
+it does not open level/object or gameplay publication. A bounded
+1,048,576-read state trace is parser-admitted with 427 runtime reads in
+`$2600`, 147 non-zero values, and 84 `$C3A0` reads; its full `$2C54`
+code-window check does not pass across the segmented state trace, so these
+counts remain diagnostic evidence only.
 
 ## Runtime record-table witness
 
