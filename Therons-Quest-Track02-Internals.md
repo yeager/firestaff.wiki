@@ -164,6 +164,12 @@ pair, and CD sidecar supplied from the external disk, the Theron test suite
 is 45/45 green. Without those local inputs, five media-dependent tests remain
 intentional skips.
 
+A longer real-Cocoa attempt with 19 scheduled inputs reproduced the direct
+CD/RAM/`$C3A0` boundary but produced no valid `$B0E5` category entry. Its
+address hits were bank overlays, so this run does not authorize creature,
+RNG, AI, T700 or T900 semantics and is not merged with the separate `.mc0`
+run that lacks CD provenance.
+
 Save Disk candidates require one valid gzip member with bounded header parsing,
 CRC32, and ISIZE validation. Unknown original bodies can be catalogued but are
 not restored until their structure is independently correlated. Firestaff-native
