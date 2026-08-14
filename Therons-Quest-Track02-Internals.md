@@ -142,6 +142,12 @@ data decode, not synthesized object placement.
 
 ## Runtime record-table provenance (2026-08-14)
 
+En separat r26-autoloadad state-replay gav 65 756 registerprover och 256
+logiska `$B0E5`-passager, men samtliga var bank-overlay vid fysisk PC
+`$000E10E5` med `A=$2C/$85`. Den gav noll giltiga source-kategorier, noll
+CD-origin och ingen target-join. Detta är negativt capturebevis; overlayträffen
+öppnar inte RNG, spawn, AI, combat, loot, generator, T700 eller T900.
+
 An external-disk real-SDL Mednafen r25 capture against the authenticated US
 CUE produced 238 authenticated CD-to-RAM receipts, four complete ten-byte
 runtime records, and 7,100 register-sidecar rows in the original
