@@ -41,12 +41,12 @@ this replay does not open square/tile/HUD/T700/T900 semantics or production
 dungeon admission. The raw sidecars and instrumented emulator remain local on
 the external disk.
 
-The capture hook now also retains reads from the full disassembly-bound
-`$C96B–$CD13` consumer window, including banked runtime addresses instead of
-only physical bank `$1f`. A fresh bounded replay reached the `$20F8/$20F9`
-record-base pointer reads but still produced no authenticated CD-origin
-receipt or `$611D` mutation in that session. This improves capture
-observability only; it does not open level/object or gameplay publication.
+The capture hook now also retains reads from the wider disassembly-bound
+`$C600–$CD13` consumer window, including banked runtime addresses instead of
+only physical bank `$1f`. The savestate replay confirms a `$C68C` read of
+`$611D` through `record-watch`, while still producing no authenticated
+CD-origin receipt in that session. This improves capture observability only;
+it does not open level/object or gameplay publication.
 
 ## Runtime record-table witness
 
