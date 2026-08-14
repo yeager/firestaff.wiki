@@ -140,6 +140,21 @@ data decode, not synthesized object placement.
 
 ## SRM Boundary
 
+## Runtime record-table provenance (2026-08-14)
+
+An external-disk real-SDL Mednafen r25 capture against the authenticated US
+CUE produced 238 authenticated CD-to-RAM receipts and four complete ten-byte
+runtime records. Source LBAs 4880, 4886, 4896 and 4901, offsets 301–310, were
+bound to banked RAM at logical `$611D–$6126`; the observed reader was `$F406`
+and writer `$F427`. All 40 bytes matched exactly one record-watch write.
+
+Firestaff verifies this sidecar join with
+`scripts/verify_theron_record_table_provenance.py`. This closes the
+source-LBA → RAM-write → record-table instrumentation boundary. It does not
+identify the record as a level, square, object, creature, inventory or
+gameplay record, so those production gates remain fail-closed until an
+original semantic consumer and gameplay transaction are captured.
+
 Save Disk candidates require one valid gzip member with bounded header parsing,
 CRC32, and ISIZE validation. Unknown original bodies can be catalogued but are
 not restored until their structure is independently correlated. Firestaff-native
