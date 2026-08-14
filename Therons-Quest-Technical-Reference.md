@@ -1,5 +1,18 @@
 # Theron's Quest Technical Reference
 
+## Provenance-capture boundary — 2026-08-14
+
+The corrected Mednafen instrumentation separates the bounded receipt counter
+from provenance seeding and watches `$6000`, `$611D–$6126`, and `$2935–$293E`
+in the same authentic run. A 120-second external-disk capture using the
+hash-verified US Track 02 and System Card produced 336 CD→RAM provenance seeds,
+24 game-owned `$E009` dispatches, and zero provenance copies into `$611D`.
+
+This does not prove the Track 02 → main RAM → executing consumer → record-table
+join. The `$611D` mutations still have no source LBA/offset binding, so
+level/object/gameplay semantics remain fail-closed. Capture sidecars and the
+instrumented binary remain local to the external disk.
+
 ## Door movement boundary
 
 Movement does not implicitly open a closed or locked door. The explicit
