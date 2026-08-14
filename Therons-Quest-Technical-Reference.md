@@ -55,6 +55,17 @@ no Track 02 source-LBA → RAM-write → record-mutation join, so the result doe
 not promote level/object or gameplay semantics. The capture binary MD5 is
 `2d84469309f81c582ed59160493fa170`.
 
+## 2026-08-14 provenance probe
+
+A capture-only provenance hook was built against the original Mednafen 1.32.1
+source and linked against a real SDL2 runtime. It preserves authenticated
+CD-origin bytes across matching CPU RAM reads and writes without changing game
+behavior. The 120-second authentic US replay produced 166 CD→RAM-origin seeds
+and zero provenance copies. No copy reached `$2935`, `$293E` or `$611D`, so the
+source→RAM→record-mutation join remains unproven and the Theron gameplay
+consumer gate stays closed. Raw captures remain local and are not repository
+assets.
+
 ## Track 02 map-directory boundary
 
 The world handoff validates the complete authenticated Track 02 map directory
