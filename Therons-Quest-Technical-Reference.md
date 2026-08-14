@@ -20,6 +20,12 @@ door-use route performs the state transition and key validation; this keeps
 source-bound Track 02 object state transactional and fail-closed. A stair
 query likewise returns `STAIRS` only when the destination level is resident.
 
+The synthetic cross-route regression now exercises this contract directly by
+calling `door_open()` before moving through an unlocked fixture door. Its
+deterministic pool, alarm, trigger, teleporter, pit and TAKE follow-up passes
+without changing the source-level gates. This is mechanics regression evidence,
+not a claim that the unresolved Track 02 T900 door consumer has been decoded.
+
 ## Scripted replay transport boundary
 
 The latest authenticated external-disk replay uses the US Track 02/System
