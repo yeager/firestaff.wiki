@@ -140,46 +140,6 @@ data decode, not synthesized object placement.
 
 ## SRM Boundary
 
-## Runtime record-table provenance (2026-08-14)
-
-En separat r26-autoloadad state-replay gav 65 756 registerprover och 256
-logiska `$B0E5`-passager, men samtliga var bank-overlay vid fysisk PC
-`$000E10E5` med `A=$2C/$85`. Den gav noll giltiga source-kategorier, noll
-CD-origin och ingen target-join. Detta är negativt capturebevis; overlayträffen
-öppnar inte RNG, spawn, AI, combat, loot, generator, T700 eller T900.
-
-An external-disk real-SDL Mednafen r25 capture against the authenticated US
-CUE produced 238 authenticated CD-to-RAM receipts, four complete ten-byte
-runtime records, and 7,100 register-sidecar rows in the original
-`$C3A0–$C429` caller. Source LBAs 4880, 4886, 4896 and 4901, offsets 301–310,
-were bound to banked RAM at logical `$611D–$6126`; the observed reader was
-`$F406` and writer `$F427`. All 40 bytes matched exactly one record-watch
-write, and each `$C3A0` row had a valid MPR-derived physical PC.
-
-Firestaff verifies this sidecar join with
-`scripts/verify_theron_record_table_provenance.py --spawn-registers`; the
-CTest `theron_record_table_provenance_verifier` covers the same contract.
-This closes the source-LBA → RAM-write → record-table → executing-`$C3A0`
-instrumentation boundary. It does not
-identify the record as a level, square, object, creature, inventory or
-gameplay record, so those production gates remain fail-closed until an
-original semantic consumer and gameplay transaction are captured.
-
-The same `$C3A0` sidecar records raw observations at `$A9`, `$AB/$AC`, and
-`$2998/$299C`. They preserve the caller's table inputs for later source-locked
-analysis; Firestaff does not infer their semantic role from these values alone.
-
-With the authenticated US raw CUE/BIN, converted US ISO, JP CUE, r25 VDC/VCE
-pair, and CD sidecar supplied from the external disk, the Theron test suite
-is 45/45 green. Without those local inputs, five media-dependent tests remain
-intentional skips.
-
-A longer real-Cocoa attempt with 19 scheduled inputs reproduced the direct
-CD/RAM/`$C3A0` boundary but produced no valid `$B0E5` category entry. Its
-address hits were bank overlays, so this run does not authorize creature,
-RNG, AI, T700 or T900 semantics and is not merged with the separate `.mc0`
-run that lacks CD provenance.
-
 Save Disk candidates require one valid gzip member with bounded header parsing,
 CRC32, and ISIZE validation. Unknown original bodies can be catalogued but are
 not restored until their structure is independently correlated. Firestaff-native

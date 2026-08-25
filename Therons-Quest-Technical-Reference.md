@@ -1,18 +1,5 @@
 # Theron's Quest Technical Reference
 
-## Provenance-capture boundary — 2026-08-14
-
-The corrected Mednafen instrumentation separates the bounded receipt counter
-from provenance seeding and watches `$6000`, `$611D–$6126`, and `$2935–$293E`
-in the same authentic run. A 120-second external-disk capture using the
-hash-verified US Track 02 and System Card produced 336 CD→RAM provenance seeds,
-24 game-owned `$E009` dispatches, and zero provenance copies into `$611D`.
-
-This does not prove the Track 02 → main RAM → executing consumer → record-table
-join. The `$611D` mutations still have no source LBA/offset binding, so
-level/object/gameplay semantics remain fail-closed. Capture sidecars and the
-instrumented binary remain local to the external disk.
-
 ## Door movement boundary
 
 Movement does not implicitly open a closed or locked door. The explicit
@@ -20,11 +7,37 @@ door-use route performs the state transition and key validation; this keeps
 source-bound Track 02 object state transactional and fail-closed. A stair
 query likewise returns `STAIRS` only when the destination level is resident.
 
-The synthetic cross-route regression now exercises this contract directly by
-calling `door_open()` before moving through an unlocked fixture door. Its
-deterministic pool, alarm, trigger, teleporter, pit and TAKE follow-up passes
-without changing the source-level gates. This is mechanics regression evidence,
-not a claim that the unresolved Track 02 T900 door consumer has been decoded.
+## r30 emulator/capture boundary
+
+The 2026-08-14 r30 state replay retained 65,756 spawn-register rows, 256
+`$B0E5` address hits, 2,213 RNG-window samples, 65,536 main-RAM consumer
+reads and 4,096 target-write rows. The `$B0E5` register values remained
+`A=$2C/$85`, so there were no valid `A=0..3` spawn entries; the same session
+had no authenticated CD→RAM receipt and `transition=missing`. It remains
+negative overlay evidence and does not open spawn, RNG, AI, combat or record
+semantics.
+
+Mednafen also logged a missing optional `palettes/pce.pal` file. The emulator
+falls back to its built-in PCE palette; this warning is not evidence of a
+Track 02 graphics failure. VDC/VCE captures remain screen-space diagnostics
+until a source-owned consumer join is proven.
+
+## r31 scripted replay boundary
+
+The 2026-08-14 r31 replay used the authenticated US Track 02/System Card, the
+late Mednafen state and seven scripted PCE inputs. It retained 21,786
+spawn-register rows and 12 physical `$B0E5` overlay hits, all with
+`A=$2C/$85`; there were no valid `A=0..3` entries, no `$4644/$4667` samples,
+no authenticated CD→RAM receipt and `transition=missing`. This is negative
+runtime evidence, not a source-owned spawn or level consumer. The capture
+sidecars remain local on the external disk.
+
+## JP screen-space replay check
+
+The authenticated JP snapshot pair (`VRAM 8ae1e419`, `VCE 4e48c361`) passes
+the production `theron_v1_vram_trace_real_capture` test. This admits only
+the captured BAT/tile/palette screen route; JP level/object publication and
+the HuC6280 consumer remain fail-closed.
 
 ## Scripted replay transport boundary
 
@@ -41,16 +54,36 @@ this replay does not open square/tile/HUD/T700/T900 semantics or production
 dungeon admission. The raw sidecars and instrumented emulator remain local on
 the external disk.
 
-The capture hook now also retains reads from the wider disassembly-bound
-`$C600–$CD13` consumer window, including banked runtime addresses instead of
-only physical bank `$1f`. The savestate replay confirms a `$C68C` read of
-`$611D` through `record-watch`, while still producing no authenticated
-CD-origin receipt in that session. This improves capture observability only;
-it does not open level/object or gameplay publication. A bounded
-1,048,576-read state trace is parser-admitted with 427 runtime reads in
-`$2600`, 147 non-zero values, and 84 `$C3A0` reads; its full `$2C54`
-code-window check does not pass across the segmented state trace, so these
-counts remain diagnostic evidence only.
+## r26 cold-start transport receipt
+
+A fresh cold-start run against the same authenticated US Track 02 and System
+Card produced 161 raw-sector spans, 25 CD IRQ callbacks, two authenticated
+CD→RAM receipts, 32 game-owned `$E009` dispatches and an observed transition.
+The 65,536-row main-RAM sidecar contains 512 reads in `$2600-$27FF`, all zero
+valued and owned by the `$CB22` initialization reader. This proves the
+same-session transport boundary, but not the dynamic level/object consumer;
+runtime `$2600` and `$C3A0` evidence comes only from the separate state-replay
+witness below. Capture sidecars and the instrumented binary remain on the
+external disk.
+
+## r26 state-replay consumer boundary
+
+An authenticated r26 state replay now has a stronger main-RAM consumer
+witness: 65,536 reads, 311 reads in `$2600-$27FF`, 128 non-zero values, 311
+runtime reads, 47 `$C3A0-$C429` reads and six distinct reader PCs. The receipt
+still fails the `$2c54-$2c69` code-window check and its transition sidecar has
+no CD-origin receipts or game-owned `$E009` dispatches. It is therefore
+runtime-address evidence only; level/object, square/tile, VRAM/VCE, HUD, T700
+and T900 publication remain fail-closed. The exact capture identity and
+boundary are recorded in
+`docs/source-lock/theron-disassembly/theron-runtime-spawn-capture.md`.
+
+The extended bounded state trace (1,048,576 main-RAM rows) independently
+retains 427 runtime `$2600-$27FF` reads, 147 non-zero values and 84
+`$C3A0-$C429` reads across six reader PCs. Its sidecar MD5 is
+`cae9aa15aef10bc9c88b7de891d34d8e`. The code-window check and same-session
+CD-origin join are still absent, so this remains diagnostic runtime-address
+evidence and does not authorize semantic publication.
 
 ## Runtime record-table witness
 
@@ -71,30 +104,9 @@ transaction. Full provenance is recorded in
 The bounded receipt replay emits 4,096 rows. One recurring raw row,
 `4080007098a8c8700020`, occurs byte-exactly at seven offsets in authenticated
 US `TQUS02.bin`: `0x0b0eed`, `0x0faa0d`, `0x144a03`, `0x18da0d`, `0x1d7b7d`,
-`0x2206ed`,
-and `0x26a85c`. This is raw source-byte overlap only: the savestate replay
-has no same-session CD-origin receipt, so no level/object or gameplay
-semantics are admitted.
-
-The latest same-process continuity replay produced 256 authenticated CD→RAM
-receipts, 32 game-owned `$E009` dispatches and 4,096 runtime-table rows after
-selecting the verified Theron state slot 6 and issuing Load State in the same
-real-SDL instrumented process. This closes the earlier process-continuity
-gap, but the runtime rows begin after explicit state injection. There is still
-no Track 02 source-LBA → RAM-write → record-mutation join, so the result does
-not promote level/object or gameplay semantics. The capture binary MD5 is
-`2d84469309f81c582ed59160493fa170`.
-
-## 2026-08-14 provenance probe
-
-A capture-only provenance hook was built against the original Mednafen 1.32.1
-source and linked against a real SDL2 runtime. It preserves authenticated
-CD-origin bytes across matching CPU RAM reads and writes without changing game
-behavior. The 120-second authentic US replay produced 166 CD→RAM-origin seeds
-and zero provenance copies. No copy reached `$2935`, `$293E` or `$611D`, so the
-source→RAM→record-mutation join remains unproven and the Theron gameplay
-consumer gate stays closed. Raw captures remain local and are not repository
-assets.
+`0x2206ed`, and `0x26a85c`. This is raw source-byte overlap only: the
+savestate replay has no same-session CD-origin receipt, so no level/object or
+gameplay semantics are admitted.
 
 ## Track 02 map-directory boundary
 
@@ -246,16 +258,3 @@ text and guessed scroll markup are deliberately excluded.
 
 For strict CUE/record handling and Stage 2/3 receipts, see [Theron's Quest
 Track 02 Internals](Therons-Quest-Track02-Internals).
-
-## Natural interactive runtime receipt (2026-08-14)
-
-A fresh real-SDL instrumented process booted the authenticated US CUE and
-reached the runtime record-table consumer without savestate autoload. The
-capture contained 256 authenticated CD-to-RAM origin receipts, 32 game-owned
-`$E009` dispatches, and 4,096 runtime-table rows. The first runtime row
-contained the known `$611D` value `4080007098a8c8700020`.
-
-This is a live execution witness after authentic CD activity, not a semantic
-level/object promotion. The capture did not contain a FIFO-origin main-RAM
-consumer row and did not establish a source-LBA to `$6000`/`$611D` mutation
-join, so the production gate remains closed.
