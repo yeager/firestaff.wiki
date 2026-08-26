@@ -28,10 +28,12 @@ Put your legally owned Nexus data under:
 ```
 
 Firestaff accepts the original CUE/BIN/ISO layout, or a supported ZIP/7z disc
-container. It reads the selected Track 1 member in memory and never unpacks
-game-data members to disk. A ZIP-only verification using the Japanese retail
-archive opened all 137 Track 1 files and completed the native launch smoke
-receipt; the test directory contained only a symlink to the original archive.
+container. For ZIP media, its embedded CUE selects the declared `TRACK 01
+MODE1` file, rather than relying on archive order. Firestaff reads that member
+in memory and never unpacks game-data members to disk. A ZIP-only verification
+using the Japanese retail archive opened all 137 Track 1 files and completed
+the native launch smoke receipt; the test directory contained only a symlink
+to the original archive.
 
 Extracted Saturn files remain supported, but are not required. Firestaff scans
 retail identities by hash, so a clean `nexus` folder still makes it easier to
