@@ -34,6 +34,12 @@ hash-verified `DM.BIN` load range. This is a narrow delivery receipt only; it
 does not identify a menu action, save selection, title composition, or a
 rendering route in Firestaff.
 
+The reproducible development producer is version-locked to Mednafen 1.32.1:
+mednafen_1.32.1_nexus_smpc_read_trace.patch emits a bounded,
+operator-owned text trace through FIRESTAFF_NEXUS_TRACE_SMPC_READS, with the
+frame, output register, value, and both SH-2 PCs. It neither extracts media
+nor ships with or is required by the Firestaff runtime.
+
 ## VDP1 -- Sprite and Polygon Processor
 
 VDP1 handles all foreground rendering in Nexus: creatures, items, UI elements,
