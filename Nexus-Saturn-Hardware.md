@@ -20,6 +20,20 @@ The Sega Saturn is a multi-processor console with dedicated hardware for
 | SH-1 | Hitachi SH-1 | 20 MHz | CD-ROM controller |
 | SMPC | Sega 315-5744 | 4 MHz | System manager, I/O |
 
+## Controller-delivery receipt
+
+Nexus uses the SMPC output-register protocol for the Saturn digital pad. A
+requested host-side input mask is not itself evidence that the game received
+it: the producer must apply it before Mednafen's original gamepad sampling and
+the resulting SMPC read must change in the same frame.
+
+In the bounded Japanese retail-disc run, a START window at frames 1800--1803
+changed the observed SMPC return stream at master-SH-2 PCs `0x0601456e`,
+`0x06014584`, `0x06014596`, and `0x060145b2`. Those PCs are inside the
+hash-verified `DM.BIN` load range. This is a narrow delivery receipt only; it
+does not identify a menu action, save selection, title composition, or a
+rendering route in Firestaff.
+
 ## VDP1 -- Sprite and Polygon Processor
 
 VDP1 handles all foreground rendering in Nexus: creatures, items, UI elements,
