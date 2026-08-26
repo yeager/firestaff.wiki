@@ -1,17 +1,17 @@
 # Game Status
 
-**Firestaff main** -- status checked 2026-08-06. See the repository's
-[whole-project status](https://github.com/yeager/firestaff/blob/main/docs/PROJECT_STATUS.md)
-and [CI notes](https://github.com/yeager/firestaff/blob/main/docs/CI.md) for
-the canonical details.
+**Firestaff main** -- status reviewed 2026-08-26. See the repository's
+[operational platform status](https://github.com/yeager/firestaff/blob/main/docs/PLATFORM_STATUS.md)
+and [native verification matrix](Native-Platform-Verification) for canonical
+edition and start-route boundaries.
 
 | Game | Platform | Reference Source | Engine Status | Playability |
 |------|----------|-----------------|---------------|-------------|
 | Dungeon Master | DOS PC 3.4 | ReDMCSB | Source-locked | Playable |
-| Chaos Strikes Back | DOS PC 3.4 | ReDMCSB | Source-locked slices | Runtime hardening |
+| Chaos Strikes Back | Atari ST, Amiga, FM Towns | ReDMCSB | Native real-media slices | Verified start routes |
 | DM2: Skullkeep | DOS PC | skproject | Boot/data/presentation slices | Real-data hardening |
-| Dungeon Master Nexus | Sega Saturn | SH-2 disassembly | Parsing/runtime slices | Real-asset handoff |
-| Theron's Quest | PC Engine | PC Engine disassembly/CD analysis | Parser/runtime slices | Track 02 dungeon handoff |
+| Dungeon Master Nexus | Sega Saturn | SH-2 disassembly | Parsing/runtime slices | Public title/menu fail-closed pending VDP binding |
+| Theron's Quest | PC Engine CD | PC Engine disassembly/CD analysis | Native startup/runtime slices | Verified JP/US start route; dungeon handoff open |
 
 ## Dungeon Master
 

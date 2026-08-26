@@ -1,7 +1,10 @@
 # Chaos Strikes Back File Formats
 
-Chaos Strikes Back PC 3.4 (DOS). Shares the DM1 core formats with
-extensions for DSA scripting. All multi-byte values are little-endian.
+Chaos Strikes Back shares a DM1-era data lineage but had no original PC DOS
+release. Its native formats are Atari ST, Amiga and FM Towns forms; CSBWin's
+PC-shaped files are reverse-engineering evidence only and must never make a
+DOS route appear supported. Byte order is selected from the authenticated
+platform release rather than assumed globally.
 
 ## DUNGEON.DAT — Dungeon Data
 
@@ -27,11 +30,14 @@ with these differences:
 On-disc data is typically FTL-compressed (signature bytes `81 04`).
 After decompression and byte swapping, the standard DM1 format applies.
 
-## GRAPHICS.DAT — Game Graphics
+## Graphics containers
 
-Same LZW-compressed format as [DM1 GRAPHICS.DAT](DM1-File-Formats#graphicsdat--game-graphics).
-LZW parameters are identical: clear=256, end=257, first=258, max=4096,
-9-12 bit codes, LSB-first.
+There is no universal CSB `GRAPHICS.DAT` decoder. Native Amiga media uses
+IMG1 nibble-RLE; Atari ST uses the DMCSB1 catalogue and Atari-LZW-wrapped,
+big-endian IMG1 records; FM Towns uses the `0x8001` envelope with IMG2
+records. The matching decoder is chosen only after edition identification.
+The PC-shaped LZW layout described by CSBWin remains a compatibility/reference
+format, not evidence of a DOS release.
 
 ## CSBgraphics.dat — Custom Graphics Override (Optional)
 

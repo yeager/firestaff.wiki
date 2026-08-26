@@ -119,14 +119,16 @@ FILE "TQUS02.bin" BINARY
 Firestaff requires exactly one `TRACK 02 MODE1/2352` entry backed by a
 `FILE "..." BINARY` declaration.
 
-## System Card ROM
+## System Card ROM (development capture only)
 
 | File | Size |
 |------|------|
 | syscard3.pce | 262,656 bytes |
 
-The PC Engine System Card 3.0 ROM, required by CD-ROM System games.
-Used by Mednafen for live capture/trace support.
+The PC Engine System Card 3.0 ROM is an external reference used only by
+development capture tooling. Firestaff's released native reader has no
+runtime dependency on an emulator, System Card image, BIOS or firmware; it
+consumes the authenticated game Track 02 data itself.
 
 ## Save Formats
 
