@@ -27,9 +27,15 @@ Put your legally owned Nexus data under:
 ~/.firestaff/data/nexus/
 ```
 
-Keep the extracted Saturn files or disc image together. Firestaff scans by hash
-and can use supported containers, but a clean `nexus` folder makes it easier to
-verify missing files.
+Firestaff accepts the original CUE/BIN/ISO layout, or a supported ZIP/7z disc
+container. It reads the selected Track 1 member in memory and never unpacks
+game-data members to disk. A ZIP-only verification using the Japanese retail
+archive opened all 137 Track 1 files and completed the native launch smoke
+receipt; the test directory contained only a symlink to the original archive.
+
+Extracted Saturn files remain supported, but are not required. Firestaff scans
+retail identities by hash, so a clean `nexus` folder still makes it easier to
+diagnose missing or mismatched media.
 
 Important data may include Saturn title/menu graphics, DMDF data, DGN levels,
 BPK/PRS graphics, scripts, and audio assets.
