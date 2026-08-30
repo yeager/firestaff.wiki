@@ -1,8 +1,11 @@
 # Native platform and startup verification
 
-**Reviewed 2026-08-26.** This page records actual native Firestaff admission
-from authentic player-supplied media. A parser, a disassembly reference or an
-emulator capture is not by itself a public start route.
+**Reviewed 2026-08-29.** This page records what the native Firestaff runtime
+has actually admitted from authentic player-supplied media. It is deliberately
+not a compatibility wish-list: a parser, a disassembly reference, or an
+emulator capture does not by itself prove a public start route.
+
+## Terms
 
 | Term | Meaning |
 | --- | --- |
@@ -12,33 +15,58 @@ emulator capture is not by itself a public start route.
 | **Not released** | The original game had no release on that platform; Firestaff must not manufacture one from another port's files. |
 | **Outside target** | The platform is not an original-game target in the current matrix. |
 
-All entries read the original container in memory. A development capture may
-use diagnostic tooling, but no emulator, BIOS or firmware is a Firestaff
-runtime dependency.
+All entries use original data in its supplied form. ZIP/CUE/disc members are
+read in memory and are never extracted by the runtime. Development captures
+may use tools such as a debugger or emulator, but no such program, BIOS or
+firmware is a Firestaff runtime dependency.
 
-## Matrix
+## Verification matrix
 
 | Game | Atari ST | FM Towns | DOS | Amiga | PC Engine CD | Saturn |
 | --- | --- | --- | --- | --- | --- | --- |
-| Dungeon Master | **Verified start route** — ST/STX, CLI and menu | **Verified start route** — EN/JP, CLI and menu | **Playable** — PC 3.4 | **Verified start route** — 2.0 ZIP→ADF, CLI and menu | Outside target | Outside target |
+| Dungeon Master | **Verified start route** — EN/DE/FR ST/STX variants, direct CLI and menu handoff | **Verified start route** — JA/EN package, CLI, menu and TMENU/EDM handoff | **Playable** — PC 3.4 and manually unpacked French media | **Verified start route** — HD and v2.0 ZIP→ADF in memory, CLI and menu | Outside target | Outside target |
 | Chaos Strikes Back | **Verified start route** — STX title→FTLCODE, CLI and menu | **Verified start route** — EN/JP F31 package | **Not released** | **Verified start route** — A31E/A31M ZIP→ADF, CLI and menu | Outside target | Outside target |
-| Dungeon Master II: Skullkeep | Not released | **Verified start route** — Towns startup/input/CD-audio slices | **Verified start route** — GDAT/G1 startup/runtime | **Verified start route** — installer, title/New Game/runtime | Outside target | Outside target |
+| Dungeon Master II: Skullkeep | Not released | **Verified start route** — authenticated Towns startup/input/CD-audio slices | **Verified start route** — hash-verified GDAT/G1 startup/runtime | **Verified start route** — original installer media, title/New Game/runtime | Outside target | Outside target |
 | Theron's Quest | Outside target | Outside target | Outside target | Outside target | **Verified start route** — JP and US Track 02 CUE/BIN, CLI and menu | Outside target |
-| Dungeon Master Nexus | Outside target | Outside target | Outside target | Outside target | Outside target | **Data path / title blocked** — retail JP media is native and hash-checked, but public title is fail-closed pending a same-revision VDP binding |
+| Dungeon Master Nexus | Outside target | Outside target | Outside target | Outside target | Outside target | **Data path / title blocked** — retail JP media is native and hash-checked, but the public title is fail-closed pending the complete same-revision VDP state binding |
 
-`ZIP→ADF` denotes in-memory traversal, never extraction to disk. CSBWin is
-reverse-engineering evidence, not a DOS release. PC Engine and Saturn capture
-tools likewise never add an emulator dependency to the released game.
+`ZIP→ADF` means nested archives are traversed in memory, not unpacked to
+disk. CSB's PC-shaped CSBWin files are reverse-engineering evidence, never
+evidence of an original DOS edition. Similarly, a Theron PC Engine capture or
+Nexus Saturn capture never adds an emulator dependency to the released game.
 
-## Proven boundary and open work
+## What each verified route proves
 
-| Game/platform | Proven source boundary | Still open |
+The direct CLI and start-menu tests prove the same selected edition reaches
+the same native admission boundary. They do not imply complete campaign,
+save, audio or pixel parity.
+
+| Game/platform | Source identity and bound handoff | Explicitly still open |
 | --- | --- | --- |
-| DM1 ST/Towns/Amiga | Verified media and selected graphics receipt reach the bounded native runtime. | Full campaign and platform-specific presentation/save parity. |
-| CSB ST | `ANIMATE.SCR`/`ANIMATE.DAT`, FTLCODE and first HUD/viewport handoff are bound. | Broader campaign and capture parity. |
-| CSB Towns/Amiga | Language-specific game/Utility paths and A31E/A31M program, graphics and dungeon assets reach native entry. | Editor, CD-audio, full campaign/save/visual parity. |
-| DM2 DOS/Towns/Amiga | Authentic GDAT/G1 or platform media reaches startup and bounded gameplay routes. | Complete renderer/mechanics/save/pixel/audio parity. |
-| Theron PC Engine | JP title/stage/Soul Room/Akutuba and US title/scripted Soul Room startup are native. | Authentic CD→RAM→consumer level-transition trace, level publication, saves and full gameplay. |
-| Nexus Saturn | JP CUE/BIN, DGN/MNS/PRS3 parsing and bounded phase tests use retail data. | Same-revision capture binding `TITLE.CG`, active MAPD, palette, VDP registers/layers/timing and the consumer; title/menu/gameplay stay closed until then. |
+| DM1 Atari ST | English 1.0a/1.2, German 1.2 and French 1.3 ST/STX archive routes reach the bounded runtime through direct CLI and start-menu selection. | Full campaign and platform presentation parity. |
+| DM1 FM Towns | The supplied JA/EN package reaches `dm1-runtime` through direct CLI and start-menu selection after native TMENU/EDM admission. | Wider executable/CD-audio and capture parity. |
+| DM1 Amiga | The supplied HD and v2.0 preservation ZIP→ZIP→ADF routes reach bounded native runtime through direct CLI and start-menu selection. The v2.0 `dm` executable is examined entirely in memory: it programs OCS COLOR00--COLOR31 through four Copper-list builders rooted at `$00dff180`, not immediate color-register writes. The proved builder receives COLOR00--15 as a caller-owned 16-word RGB4 table (`12(A5)`); COLOR16--31 are read from a distinct global table. The native RGB4 producer now mirrors the original 68000 fade routine: it copies the source table into a working table, adjusts each component by one or two toward its target, and presents exactly eight Copper updates. It accepts only verified original Amiga tables and supplies no fallback colors. | A route-specific gameplay palette/capture that binds the active source and target tables to the composed renderer; saves and wider gameplay. |
+| DM1 DOS | PC 3.4 reaches native movement through direct CLI and start-menu selection; manually unpacked authentic French `EUDATA` does the same after the RAR2 launcher diagnostic. | Broader original-vs-Firestaff capture parity; Firestaff does not decode RAR2 itself. |
+| CSB Atari ST | The supplied standalone STX and preservation ZIP→ZIP→STX packages each reach the original `ANIMATE.SCR`/`ANIMATE.DAT` title, FTLCODE, first HUD/viewport frame and runtime movement through both direct CLI and start-menu selection. The nested route is read entirely in RAM. `csb_v1_atari_st_animation_assets_real` additionally reads the original Utility STX in RAM and verifies title pages, both source SND1 cues, VBlank ordering and FTLCODE handoff. | Broader campaign and original-capture parity. |
+| CSB FM Towns | The supplied EN/JA F31 package selects its language-private program and Utility chain independently. Both language variants admit the original ZIP in RAM, bind the matching `CDATA`/`CJDATA` `MINI.DAT` provenance, load the retail seed state, and decode startup surfaces. | Champion Editor, broader CD-audio and campaign parity. |
+| CSB Amiga | The supplied A31E/A31M ZIP→ADF routes select original program, graphics and dungeon assets and reach `csb-entrance-0` through direct CLI and start-menu selection without unpacking the game disk. `test_csb_v1_amiga_runtime_graphics_archive` reads ZIP→ADF→OFS entirely in RAM and decodes C001–C004 title/entrance, C017/C040 HUD, pits, fields, stairs, wall/floor ornaments and door families from their original big-endian DMCSB2 records. | Full campaign, saves and visual parity. |
+| DM2 DOS | The supplied retail ZIP reaches GDAT/G1 loading and native New Game. Its original dungeon data now completes a regression-locked pit, stair, door and active-creature runtime chain directly from the archive in RAM. The read-only `SKSAVE1` WIELD diagnostic derives the hit threshold from the selected map descriptor and party skill records: the inspected `0x140c` → `0x1116` route has map difficulty 8, party power 11 and effective dexterity 21, and correctly remains a miss. | Full renderer/mechanics parity and complete SKSAVE ownership; an authentic input/timing trace is still required before this diagnostic can prove a kill/drop. |
+| DM2 FM Towns | Authentic Towns startup, input, CD-audio and gameplay slices are covered. | Complete runtime ownership and full parity. |
+| DM2 Amiga | Authentic installer data reaches title, New Game, runtime and the clipped native CHARSHEET frame. | Wider game/save/pixel/audio parity. |
+| Theron PC Engine | JP reaches title, stage, Soul Room and Akutuba; US CloneCD CUE/IMG reaches title and scripted Soul Room startup. | Authentic CD→RAM→consumer transition capture, game-owned level publication, saves and full gameplay. |
+| Nexus Saturn | CUE/BIN, DGN/MNS/PRS3 parsing and bounded phase tests use authentic Japanese retail data. | One same-revision title capture joining `TITLE.CG`, active MAPD, palette, VDP registers/layers/timing and consumer; until then title/menu/gameplay remain closed. |
 
-Canonical evidence: [platform status](https://github.com/yeager/firestaff/blob/main/docs/PLATFORM_STATUS.md), [format reference](https://github.com/yeager/firestaff/blob/main/docs/GAME_DATA_FORMATS.md), [verified hashes](https://github.com/yeager/firestaff/blob/main/docs/VERIFIED_HASHES.md), [Nexus title evidence](https://github.com/yeager/firestaff/blob/main/docs/nexus_title.md), and [Theron capture readiness](https://github.com/yeager/firestaff/blob/main/docs/THERON_CAPTURE_READINESS.md).
+## Reproduction and evidence
+
+The status is maintained with the operational matrix and source-locked test
+receipts, not screenshots. Start with:
+
+- [platform status](../PLATFORM_STATUS.md)
+- [game-data format reference](../GAME_DATA_FORMATS.md)
+- [verified media hashes](../VERIFIED_HASHES.md)
+- [Nexus title evidence](../nexus_title.md)
+- [Theron capture readiness](../THERON_CAPTURE_READINESS.md)
+
+The path roots are `$HOME/.firestaff/data/dm1`, `dm2`, `csb`, `nexus` and
+`theron`. No game data, captures, BIOS images or generated artefacts belong in
+the source repository.
