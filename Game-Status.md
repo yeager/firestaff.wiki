@@ -1,60 +1,56 @@
 # Game Status
 
-**Firestaff main** -- status reviewed 2026-08-26. See the repository's
+**Firestaff main** -- status reviewed 2026-09-09. See the repository's
 [operational platform status](https://github.com/yeager/firestaff/blob/main/docs/PLATFORM_STATUS.md)
 and [native verification matrix](Native-Platform-Verification) for canonical
 edition and start-route boundaries.
 
 | Game | Platform | Reference Source | Engine Status | Playability |
 |------|----------|-----------------|---------------|-------------|
-| Dungeon Master | DOS PC 3.4 | ReDMCSB | Source-locked | Playable |
-| Chaos Strikes Back | Atari ST, Amiga, FM Towns | ReDMCSB | Native real-media slices | Verified start routes |
-| DM2: Skullkeep | DOS PC | skproject | Boot/data/presentation slices | Real-data hardening |
-| Dungeon Master Nexus | Sega Saturn | SH-2 disassembly | Parsing/runtime slices | Public title/menu fail-closed pending VDP binding |
-| Theron's Quest | PC Engine CD | PC Engine disassembly/CD analysis | Native startup/runtime slices | Verified JP/US start route; dungeon handoff open |
+| Dungeon Master | DOS PC 3.4, Atari ST, Amiga, FM Towns | ReDMCSB and original media | Source-owned runtime slices | Bounded routes verified; broader parity open |
+| Chaos Strikes Back | Atari ST, Amiga, FM Towns | ReDMCSB and original media | Native real-media startup slices | Verified start routes; campaign parity open |
+| DM2: Skullkeep | DOS PC, Amiga, FM Towns, Macintosh | Original media and skproject reference | Native startup/data/presentation slices | Verified routes; full parity open |
+| Dungeon Master Nexus | Sega Saturn | Retail media and SH-2 disassembly | Native title/data slices | Bounded title route; menu, HUD and dungeon capture-gated |
+| Theron's Quest | PC Engine CD | Original CD media and PC Engine analysis | Native startup/data slices | JP/US boot verified; transition and presentation capture-gated |
 
 ## Dungeon Master
 
-The strongest and most mature target. The Original presentation path faithfully
-reproduces the PC 3.4 release using ReDMCSB as the reference. Viewport rendering,
-dungeon mechanics, combat, inventory, save/load, and music are source-locked with
-parity evidence. The Custom presentation layer adds modern rendering (camera,
-scaling, fullscreen) on top of the proven Original engine.
+The strongest and most mature target. PC 3.4, Atari ST, Amiga and FM Towns
+containers are admitted in memory and reach maintained native routes. ReDMCSB
+anchors the PC 3.4 source work. The route evidence is substantial, but it does
+not establish complete original-vs-Firestaff capture, cadence, platform
+presentation, or campaign parity.
 
 ## Chaos Strikes Back
 
-Engine complete. CSB shares the DM1 engine core (ReDMCSB) but has its own boot
-sequence, DSA tables, viewport callback architecture, and Amiga IMG1 graphics
-format (nibble RLE, distinct from PC IMG3). Dungeon model, mechanics, save/load,
-and startup are proven. The Custom presentation layer continues to be hardened.
+CSB shares important DM1/CSB reference material but has independent boot,
+DSA, viewport callback and platform graphics paths. Original Atari ST, Amiga
+and FM Towns media reach verified native start routes. There was no original
+DOS/PC CSB release, so Firestaff does not present a PC route. Broader campaign,
+saves, audio and original-capture parity remain open.
 
 ## DM2: Skullkeep
 
-Engine complete. DM2 follows skproject as its reference source and has an
-independent runtime path from DM1/CSB. Boot, GDAT renderer, dungeon runtime,
-combat, champion lifecycle, creature renderer, save interop, outdoor/indoor
-map routing, weather overlays, HUD, and actuator events are implemented.
-The Custom presentation layer provides lighting, smooth movement, and
-controller/touch support.
+DM2 has independent DOS, Amiga, FM Towns and Macintosh media paths. Original
+containers pass bounded title, menu and gameplay handoffs, with platform data
+kept source-owned. Those receipts do not prove a complete renderer, mechanics,
+save, audio or original-capture match; the remaining boundaries are tracked in
+the operational matrix.
 
 ## Dungeon Master Nexus
 
-Saturn data parsing is proven: DGN world files, ITEM.IBS item databases, MNS
-monster definitions, SMAP/FACE textures, and PRS3 compression are decoded.
-Runtime slices for world, rendering, save/load, and mechanics exist. Saturn
-hardware has been analyzed in depth (VDP1/VDP2 registers, SCSP sound processor,
-command tables, CRAM palettes). Viewport rendering with real assets and full
-gameplay are active work. See [Nexus Saturn Hardware](Nexus-Saturn-Hardware)
-for the hardware analysis.
+Retail Saturn media supplies the native MAPD title route and source-owned
+world/material parsers. The renderer fails closed for unproved UI and dungeon
+routes: an authentic same-revision VDP1/VDP2, VRAM, CRAM, register and timing
+capture is still required for menu placement, HUD and viewport presentation.
+See [Nexus Saturn Hardware](Nexus-Saturn-Hardware) for the hardware analysis.
 
 ## Theron's Quest
 
-JP and US Track 02 identity, parser, rendering, mechanics, progression,
-save/load and capture instrumentation are verified in bounded slices. A fresh
-authentic US capture reaches the System Card and BIOS CD-read path, but has not
-yet observed a game-owned `$E009` data read. Object and later-level records,
-bitmap/palette bindings, full handoff and public screenshot promotion remain
-open. It is not documented as fully playable yet.
+JP and US Track 02 identity, parser and bounded later-dungeon records are
+verified. The authentic JP CUE and US CloneCD packages reach native startup in
+memory. A CD-to-RAM consumer trace, full transition presentation, saves and
+complete gameplay remain open; the game is not documented as fully playable.
 
 ## Shared presentation priority
 
@@ -69,16 +65,11 @@ Each stage must be stable before the next one is described as complete. A
 working launcher, parser, or synthetic HUD fixture is not by itself proof of
 original-data gameplay.
 
-## Codebase Statistics
+## Current inventory
 
-| Metric | Value |
-|--------|-------|
-| Lines of C | 1,190,000+ |
-| Source files | 2,425 |
-| Header files | 2,379 |
-| Test files | 2,919 |
-| Tests | 3,673 |
-| Parity-evidence documents | 960+ |
-| Verified file hashes | 165+ |
-| Localization languages | 19 |
-| Platforms | macOS, Windows, Linux, Steam Deck |
+The build and test inventory changes frequently and is intentionally not
+duplicated as a stale static count here. Use CMake test registration for test
+counts and [`po/README.md`](https://github.com/yeager/firestaff/blob/main/po/README.md)
+for the generated localisation matrix: it currently lists 20 localized
+catalogs plus English. Firestaff builds for macOS, Windows, Linux and Steam
+Deck.
