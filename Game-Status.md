@@ -70,6 +70,6 @@ original-data gameplay.
 The build and test inventory changes frequently and is intentionally not
 duplicated as a stale static count here. Use CMake test registration for test
 counts and [`po/README.md`](https://github.com/yeager/firestaff/blob/main/po/README.md)
-for the generated localisation matrix: it currently lists 20 localized
-catalogs plus English. Firestaff builds for macOS, Windows, Linux and Steam
-Deck.
+for the generated localisation matrix: it currently lists 20 languages in
+total, with 19 localized catalogs plus English. Firestaff builds for macOS,
+Windows, Linux and Steam Deck.
