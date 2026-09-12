@@ -1,6 +1,6 @@
 # Firestaff Wiki
 
-> **Status reviewed 2026-09-09.** Firestaff has five active game targets.
+> **Status reviewed 2026-09-12.** Firestaff has five active game targets.
 > DM1 PC 3.4 V1 has a playable source-owned route; CSB and DM2 have bounded
 > native real-media routes, Theron reaches a bounded JP Track 02 runtime, and
 > Nexus renders its admitted retail MAPD title sequence while its
@@ -8,7 +8,26 @@
 > [preservation status](../PRESERVATION_STATUS_2026-08-11.md) and the
 > [documentation index](../DOCUMENTATION_INDEX.md) for the canonical matrix.
 
-Firestaff reimplements five classic Dungeon Master game engines with source-level parity to the originals. It is a pure C application targeting macOS, Linux, Windows, iOS (AltStore Classic sideload), and Android, rendering via SDL3.
+Firestaff reimplements five classic Dungeon Master game engines with
+source-locked, native original-data routes. Each platform remains separately
+scoped: a verified parser or startup route is not described as visual or full
+campaign parity until that platform has the required original runtime evidence.
+It is a pure C application targeting macOS, Linux, Windows, iOS (AltStore
+Classic sideload), and Android, rendering via SDL3.
+
+## Reading status correctly
+
+The project uses deliberately narrow status labels. **Playable** requires an
+end-to-end original-data route; **verified route** proves a bounded real-media
+route; **data path** proves admission or decoding only. Neither a parser, a
+source-locked unit test nor a startup screenshot establishes complete visual,
+audio, input, save or campaign parity. The canonical matrix is
+[Platform status](../PLATFORM_STATUS.md).
+
+Firestaff uses only the original game media selected by the player at runtime.
+It does not bundle or require a BIOS, firmware, System Card, external emulator
+or data from another edition. Game containers stay intact and are read in
+memory; private research artefacts are not part of the repository or wiki.
 
 ## Supported Games
 
@@ -60,7 +79,14 @@ Firestaff reimplements five classic Dungeon Master game engines with source-leve
 - [Game Data](Game-Data) — what original data files are needed and where to place them
 - [Game-data Formats](Game-Data-Formats) — verified containers, records and save boundaries
 - [Native Platform Verification](Native-Platform-Verification) — actual CLI/start-menu evidence by original platform
+- [Tsugaru Development and Capture Reference](Tsugaru-Development-Capture-Reference) — FM Towns emulator architecture, reproducible original captures and strict runtime boundary
 - [Documentation Index](../DOCUMENTATION_INDEX) — complete cross-game status and page map
+
+## Documentation policy
+
+[Documentation Index](../DOCUMENTATION_INDEX#documentation-roles) explains
+which pages are current status, technical evidence or historical context. Use
+that order when an older plan or release note conflicts with this wiki.
 
 ## Quick Links
 
