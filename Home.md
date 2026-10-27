@@ -1,10 +1,13 @@
 # Firestaff Wiki
 
-> **Status reviewed 2026-10-24.** Firestaff has five active game targets.
+> **Status reviewed 2026-10-27 (main `d18445cc`).** Firestaff has five active game targets.
 > DM1 PC 3.4 V1 has a playable source-owned route; CSB and DM2 have bounded
 > native real-media routes, Theron reaches a loaded JP dungeon with native ticks
-> and rendered frames, and Firestaff presents admitted Nexus MAPD title assets;
-> original-emulator comparison and full Saturn presentation remain unverified.
+> and rendered frames, and Firestaff renders five admitted Nexus MAPD title
+> planes in a bounded sequence. That does not reproduce Saturn's complete
+> title/menu. Ymir reaches the Japanese retail and English-version Nexus menus,
+> with a pixel-exact English screenshot replay, but this is reference evidence
+> and Firestaff still does not start Nexus as a playable game.
 > See [Project status](https://github.com/yeager/firestaff/blob/main/docs/PROJECT_STATUS.md),
 > [preservation status](../PRESERVATION_STATUS_2026-08-11.md) and the
 > [documentation index](../DOCUMENTATION_INDEX.md) for the canonical matrix.
@@ -35,7 +38,7 @@ memory; private research artefacts are not part of the repository or wiki.
 | Game | Platform | Reference Source | Wiki Pages |
 |------|----------|-----------------|------------|
 | [Dungeon Master (DM1)](DM1-Technical-Reference) | PC DOS 3.4, Atari ST, Amiga and FM Towns data paths | ReDMCSB | [Technical Reference](DM1-Technical-Reference), [PC34 Internals](DM1-PC34-Internals), [FM Towns guide](DM1-FMTowns-Guide), [RE Documentation](DM1-Reverse-Engineering) |
-| [Chaos Strikes Back (CSB)](CSB-Technical-Reference) | FM Towns default when its media is installed; Amiga and Atari ST native paths; STX title-to-FTLCODE runtime proof. No original DOS/PC route. | ReDMCSB and CSBWin | [Technical Reference](CSB-Technical-Reference), [FM Towns guide](CSB-FMTowns-Guide), [DSA and Save Internals](CSB-DSA-and-Save-Internals), [RE Documentation](CSB-Reverse-Engineering) |
+| [Chaos Strikes Back (CSB)](CSB-Technical-Reference) | Bounded native Atari ST, Amiga and FM Towns routes; Amiga F0107 uses source MEDIA720 scales and authentic C696 anchors. Matched-frame, palette/light, inscription and trapdoor parity remain open; native intro timing/audio is unverified. No original DOS/PC route. | ReDMCSB and CSBWin | [Technical Reference](CSB-Technical-Reference), [FM Towns guide](CSB-FMTowns-Guide), [DSA and Save Internals](CSB-DSA-and-Save-Internals), [RE Documentation](CSB-Reverse-Engineering) |
 | [Dungeon Master II (DM2)](DM2-Technical-Reference) | Bounded DOS, Amiga (including native CHARSHEET), FM Towns and Macintosh real-media routes | skproject, DMWeb and disassembly | [Technical Reference](DM2-Technical-Reference), [FM Towns guide](DM2-FMTowns-Guide), [GDAT Internals](DM2-GDAT-Internals), [RE Documentation](DM2-Reverse-Engineering) |
 | [Theron's Quest](Therons-Quest-Technical-Reference) | PC Engine CD | PC Engine disassembly and CD analysis | [Technical Reference](Therons-Quest-Technical-Reference), [Track 02 Internals](Therons-Quest-Track02-Internals), [RE Documentation](Therons-Quest-Reverse-Engineering) |
 | [DM Nexus](Nexus-Technical-Reference) | Sega Saturn | Saturn SH-2 disassembly and retail media analysis | [Technical Reference](Nexus-Technical-Reference), [DGN/PRS3 Internals](Nexus-DGN-and-PRS3-Internals), [SAL/MAP Internals](Nexus-SAL-MAP-Internals), [RE Documentation](Nexus-Reverse-Engineering) |
