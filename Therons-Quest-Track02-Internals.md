@@ -2,10 +2,25 @@
 
 ## Authenticated startup handoff (2026-08-08)
 
+**Native status (2026-10-31):** Firestaff's bounded JP fresh-start and US
+Continue routes consume authentic Track 02 data in the native C/SDL runtime.
+Continue reaches dungeon 2 with its authentic Ak-Tu-Ba-complete BRAM; the JP
+fresh start reaches a source-verified loaded dungeon. These routes do not
+prove the original game-owned cold handoff or complete gameplay parity. The
+current evidence boundary and next joins are summarized in
+[`THERON_CAPTURE_READINESS.md`](../theron/THERON_CAPTURE_READINESS.md) and
+[`TODO-theron.md`](../../TODO-theron.md).
+
 Firestaff verifies the US CUE/Track 02 and System Card boundaries, then records
 the original media reads required for startup. This proves the startup/media
 transport only; it does not promote the Track 02 payload to semantic level,
 object, tile, palette, HUD, creature, T700 or T900 state.
+
+**Current reference boundary (2026-10-31):** a separate authentic Japanese
+cold System Card RUN trace follows the `$1800=$C8`, `$1801=$04`, `$2259=$04`
+callback through BIOS branch `$E166->$E176`. It does not observe a confirmed
+game-owned handoff or gameplay and does not change the transport-only claim
+above. See the [source-locked trace supplement](../source-lock/theron-disassembly/theron-jp-system-card-run-path-20261030.md#2026-10-31-r5-callback-and-transfer-boundary).
 
 ## Why the Disc Is Not an ISO Filesystem
 

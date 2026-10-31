@@ -1,23 +1,24 @@
 # Theron's Quest Technical Reference
 
-> **Status reviewed 2026-10-24.** Firestaff reads authentic PC Engine CD
-> Track 02 media through bounded JP and US native routes. The JP Rev 1 route
-> reaches title, stage, Soul Room and Akutuba; US routes include direct and
-> M12 startup, an authentic Continue-to-dungeon-2 path, and a MODE1/2048
-> Akutuba forcefield handoff. Source-only loaders cover all seven dungeons
-> in both regions, but do not prove their original runtime semantics. The
-> reported 3–5 second hold on the selected title-menu action remains untested
-> in a visibly confirmed original-emulator menu. Three current-source JP
-> `--debug` runs reach Firestaff's bounded runtime; this does not prove the
-> original emulator's movement, pit semantics or visual output. A separate
-> authentic JP emulator save state shows dungeon gameplay, but its active map,
-> party pose and input-to-command route are not joined. Campaign progression,
-> native save persistence, original presentation and full gameplay remain
-> evidence-gated. Capture tools are research provenance only and are never a
-> Firestaff runtime dependency. See the
+> **Status reviewed 2026-10-31.** Firestaff runs Theron's Quest in native
+> C/SDL using authentic PC Engine CD Track 02 data through bounded Japanese
+> and US routes. The Japanese fresh-start route reaches a loaded dungeon; the
+> US authentic BRAM Continue route reaches dungeon 2 and has bounded native
+> movement and inventory transactions. Source-only loaders cover all seven
+> dungeons in both regions, but do not establish their retail runtime
+> semantics. The reported 3–5 second title-menu hold remains unverified in a
+> visibly confirmed original-game capture. A separate US save-state replay
+> records mouse reads and a candidate command consumer, but has no runtime CD
+> provenance and proves no semantic action, movement, pose, or viewport
+> change. Original presentation, later campaign progression, broader save
+> behavior, and full gameplay remain evidence-gated. Capture tools are
+> research instruments only and are never a Firestaff runtime dependency. See the
 > [current platform status](../PLATFORM_STATUS.md#therons-quest),
 > [capture readiness](../theron/THERON_CAPTURE_READINESS.md) and
-> [input notes](../theron/theron_input.md).
+> [input notes](../theron/theron_input.md). A cold System Card RUN capture
+> binds the `$1800=$C8` / `$1801=$04` callback to `$2259=$04` and branch
+> `$E166->$E176`; no confirmed game-owned handoff was observed. See the
+> [dated source-lock supplement](../source-lock/theron-disassembly/theron-jp-system-card-run-path-20261030.md#2026-10-31-r5-callback-and-transfer-boundary).
 
 ## Door movement boundary
 
@@ -197,12 +198,14 @@ receipt. Synthetic fixture levels retain the existing probe-only behavior.
 
 ## Scope
 
-**Current capture boundary (reviewed 2026-10-24):** Original-emulator menu
+**Current capture boundary (reviewed 2026-10-31):** Original-emulator menu
 input remains an evidence gap. Earlier JP `pce_fast` captures advanced with
 ordinary Space/Button I after a four-second RUN hold; the operator reports
 that the selected menu action itself must be held for 3–5 seconds. The latest
-US emulator attempt stayed on System Card 3.0 and did not test that hold. See
-the current
+authentic JP cold RUN capture is still System Card-only: it records the device
+callback byte and BIOS branch `$E166->$E176`, but no confirmed game-owned
+handoff. It used `run@480:300` and does not test the stated multi-second hold
+on the selected title-menu action. See the current
 [capture readiness](../theron/THERON_CAPTURE_READINESS.md) and
 [input notes](../theron/theron_input.md). DMWeb provides retail edition and manual
 references. Greatstone's Theron material covers a CSBWin custom-dungeon
@@ -299,4 +302,4 @@ route requires an executing HuC6280 consumer plus a source payload join; host
 text and guessed scroll markup are deliberately excluded.
 
 For strict CUE/record handling and Stage 2/3 receipts, see [Theron's Quest
-Track 02 Internals](Therons-Quest-Track02-Internals).
+Track 02 Internals](Therons-Quest-Track02-Internals.md).
